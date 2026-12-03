@@ -23,6 +23,7 @@ export default defineConfig({
 	title: 'MyLinks',
 	cleanUrls: true,
 	lastUpdated: true,
+	srcExclude: ['rules.md'],
 
 	head: [['link', { rel: 'icon', href: '/favicon.svg' }]],
 
