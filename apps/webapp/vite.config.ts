@@ -11,7 +11,10 @@ export default defineConfig({
 			plugins: [linguiMacroSwcPlugin()],
 		}),
 		lingui(),
-		UnoCSS(`${import.meta.dirname}/../../uno.config.ts`),
+		UnoCSS({
+			configFile: `${import.meta.dirname}/../../uno.config.ts`,
+			inspector: false,
+		}),
 		adonisjs({
 			entryPoints: ['inertia/app.tsx'],
 			serverEntryPoints: ['inertia/ssr.tsx'],
