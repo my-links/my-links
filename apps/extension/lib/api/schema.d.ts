@@ -698,18 +698,28 @@ export interface components {
 			| string
 			| {
 					clearHistory?: boolean;
-					component: unknown;
+					/** @enum {string} */
+					component: 'extension/authorize';
 					deepMergeProps?: string[];
-					deferredProps?: Record<string, never>;
+					deferredProps?: {
+						[key: string]: string[];
+					};
 					encryptHistory?: boolean;
 					flash?: components['schemas']['FlashData'];
 					matchPropsOn?: string[];
 					mergeProps?: string[];
-					onceProps?: Record<string, never>;
+					onceProps?: {
+						[key: string]: {
+							expiresAt?: number | null;
+							prop: string;
+						};
+					};
 					prependProps?: string[];
 					props: unknown;
 					rescuedProps?: string[];
-					scrollProps?: Record<string, never>;
+					scrollProps?: {
+						[key: string]: components['schemas']['ScrollMetaData'];
+					};
 					sharedProps?: string[];
 					url: string;
 					version: string | number;
@@ -820,6 +830,13 @@ export interface components {
 		};
 		ReorderOwnedCollectionsExecuteResponse: {
 			message: string;
+		};
+		ScrollMetaData: {
+			currentPage: string | number | null;
+			nextPage: string | number | null;
+			pageName: string;
+			previousPage: string | number | null;
+			reset: boolean;
 		};
 		ShowCollectionsRenderResponse: {
 			data: {
