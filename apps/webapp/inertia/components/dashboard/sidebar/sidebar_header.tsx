@@ -5,7 +5,7 @@ import { Kbd, SidebarButton, SidebarToggle } from '@minimalstuff/ui';
 import { useSidebarMode } from '~/hooks/use_sidebar_mode';
 
 const SEARCH_FIELD_CLASS =
-	'border border-gray-300/50 dark:border-gray-600/50 bg-transparent px-4 text-gray-500 dark:text-gray-400';
+	'border border-gray-300/50 dark:border-gray-600/50 bg-transparent px-4 py-2.5 text-gray-500 dark:text-gray-400';
 
 type SidebarHeaderProps = {
 	onOpenSearch: () => void;

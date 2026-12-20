@@ -60,7 +60,7 @@ export function CollectionList() {
 
 	return (
 		<div className="flex flex-col flex-1 min-h-0" data-tour="collections-list">
-			<div className="px-2 pt-1 pb-2 space-y-1">
+			<div className="pt-1 pb-2 space-y-1">
 				{!isRail && (
 					<p className="p-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
 						<Trans>Views</Trans>
@@ -70,7 +70,7 @@ export function CollectionList() {
 				<CollectionInboxItem collection={inboxCollection} />
 			</div>
 
-			<div className="flex-1 overflow-y-auto space-y-1 px-2" scroll-region="">
+			<div className="flex-1 overflow-y-auto space-y-1" scroll-region="">
 				{order.map((section, index) => (
 					<CollapsibleSection
 						key={section}
