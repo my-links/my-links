@@ -180,8 +180,8 @@ msgstr "Ajouter aux favoris"
 msgid "Address"
 msgstr "Adresse"
 
-#: inertia/components/common/navigation/account_menu.tsx:117
-#: inertia/components/common/user_badge_role.tsx:19
+#: inertia/components/common/navigation/account_menu.tsx:75
+#: inertia/components/common/user_badge_role.tsx:11
 msgid "Admin"
 msgstr "Administrateur"
 
@@ -360,7 +360,7 @@ msgstr "Fermer la recherche"
 msgid "Close tour"
 msgstr "Fermer la visite"
 
-#: inertia/components/dashboard/collections/collapsible_section_header.tsx:88
+#: inertia/components/dashboard/collections/collapsible_section_header.tsx:89
 msgid "Collapse"
 msgstr "Réduire"
 
@@ -370,27 +370,28 @@ msgid "Collection managed by <0>{0}</0>"
 msgstr "Collection gérée par <0>{0}</0>"
 
 #. placeholder {0}: sectionLabel(targetSection)
-#: inertia/lib/dnd/dnd_announcements.ts:77
+#: inertia/lib/dnd/dnd_announcements.ts:80
 msgid "Collection moved to {0}."
 msgstr "Collection déplacée vers {0}."
 
 #. placeholder {0}: sectionLabel(data.section)
-#: inertia/lib/dnd/dnd_announcements.ts:55
+#: inertia/lib/dnd/dnd_announcements.ts:58
 msgid "Collection moved within {0}."
 msgstr "Collection déplacée dans {0}."
 
 #. placeholder {0}: sectionLabel(data.section)
-#: inertia/lib/dnd/dnd_announcements.ts:79
+#: inertia/lib/dnd/dnd_announcements.ts:82
 msgid "Collection order updated in {0}."
 msgstr "Ordre des collections mis à jour dans {0}."
 
 #. placeholder {0}: sectionLabel(targetSection)
-#: inertia/lib/dnd/dnd_announcements.ts:53
+#: inertia/lib/dnd/dnd_announcements.ts:56
 msgid "Collection over {0}."
 msgstr "Collection au-dessus de {0}."
 
 #: inertia/components/admin/users/users_table_columns.tsx:60
 #: inertia/components/dashboard/headers/quick_actions_content.tsx:58
+#: inertia/pages/dashboard.tsx:61
 msgid "Collections"
 msgstr "Collections"
 
@@ -423,7 +424,7 @@ msgstr "Confirmer avec Google"
 msgid "Confirm your identity"
 msgstr "Confirmez votre identité"
 
-#: inertia/components/admin/users/email_verification_badge.tsx:34
+#: inertia/components/admin/users/email_verification_badge.tsx:24
 msgid "Confirmed"
 msgstr "Confirmée"
 
@@ -541,7 +542,7 @@ msgstr "Sombre"
 
 #: inertia/components/common/navigation/app_page_header.tsx:24
 #: inertia/consts/shortcuts.tsx:23
-#: inertia/hooks/use_dashboard_page_title.ts:19
+#: inertia/hooks/use_dashboard_page_title.ts:17
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
@@ -610,12 +611,12 @@ msgid "Deleting your account disables it immediately. You'll get a confirmation 
 msgstr "Supprimer votre compte le désactive immédiatement. Vous recevrez un e-mail de confirmation, et vous reconnecter pendant la période de grâce annule la suppression."
 
 #. placeholder {0}: formatDate(pendingDeletionAt)
-#: inertia/components/admin/users/pending_deletion_badge.tsx:27
+#: inertia/components/admin/users/pending_deletion_badge.tsx:24
 msgid "Deletion requested by an administrator on {0}"
 msgstr "Suppression demandée par un administrateur le {0}"
 
 #. placeholder {0}: formatDate(pendingDeletionAt)
-#: inertia/components/admin/users/pending_deletion_badge.tsx:28
+#: inertia/components/admin/users/pending_deletion_badge.tsx:25
 msgid "Deletion requested on {0}"
 msgstr "Suppression demandée le {0}"
 
@@ -644,7 +645,7 @@ msgstr "Appareil"
 msgid "Disk space"
 msgstr "Espace disque"
 
-#: inertia/components/common/announcement_banner.tsx:55
+#: inertia/components/common/announcement_banner.tsx:43
 msgid "Dismiss"
 msgstr "Fermer"
 
@@ -746,7 +747,7 @@ msgstr "Tous les favicons stockés sont supprimés. Les liens affichent un monog
 msgid "Everything else signed in on this account will be signed out."
 msgstr "Tout le reste connecté sur ce compte sera déconnecté."
 
-#: inertia/components/dashboard/collections/collapsible_section_header.tsx:89
+#: inertia/components/dashboard/collections/collapsible_section_header.tsx:90
 msgid "Expand"
 msgstr "Développer"
 
@@ -800,7 +801,7 @@ msgstr "Favoris"
 #: inertia/components/dashboard/headers/dashboard_header_title.tsx:17
 #: inertia/components/tour/dashboard_tour.tsx:30
 #: inertia/components/user_settings/preferences.tsx:42
-#: inertia/hooks/use_dashboard_page_title.ts:16
+#: inertia/hooks/use_dashboard_page_title.ts:14
 msgid "Favorites"
 msgstr "Favoris"
 
@@ -837,7 +838,7 @@ msgid "Followed"
 msgstr "Suivies"
 
 #: inertia/components/dashboard/collections/collection_list.tsx:34
-#: inertia/lib/dnd/dnd_announcements.ts:15
+#: inertia/lib/dnd/dnd_announcements.ts:18
 msgid "Followed Collections"
 msgstr "Collections suivies"
 
@@ -971,11 +972,12 @@ msgstr "Accédez rapidement à n'importe quel lien, toutes collections confondue
 msgid "Just now"
 msgstr "À l'instant"
 
-#: inertia/components/common/navigation/account_menu.tsx:55
-#: inertia/components/common/navigation/account_menu.tsx:109
+#: inertia/components/common/navigation/account_menu.tsx:42
+#: inertia/components/common/navigation/account_menu.tsx:67
 msgid "Keyboard shortcuts"
 msgstr "Raccourcis clavier"
 
+#: inertia/components/common/locale_switcher.tsx:36
 #: inertia/components/user_settings/preferences.tsx:73
 msgid "Language"
 msgstr "Langue"
@@ -1001,6 +1003,10 @@ msgstr "Dernière mise à jour : {date}"
 msgid "Last used at"
 msgstr "Dernière utilisation"
 
+#: inertia/components/common/filter_list.tsx:41
+msgid "Layout"
+msgstr "Disposition"
+
 #: inertia/components/common/navigation/account_menu_theme_group.tsx:13
 msgid "Light"
 msgstr "Clair"
@@ -1014,7 +1020,7 @@ msgstr "lien"
 msgid "Link"
 msgstr "Lier"
 
-#: inertia/lib/dnd/dnd_announcements.ts:90
+#: inertia/lib/dnd/dnd_announcements.ts:93
 msgid "Link filed into another collection."
 msgstr "Lien classé dans une autre collection."
 
@@ -1022,15 +1028,15 @@ msgstr "Lien classé dans une autre collection."
 msgid "Link layout"
 msgstr "Disposition des liens"
 
-#: inertia/lib/dnd/dnd_announcements.ts:65
+#: inertia/lib/dnd/dnd_announcements.ts:68
 msgid "Link moved."
 msgstr "Lien déplacé."
 
-#: inertia/lib/dnd/dnd_announcements.ts:92
+#: inertia/lib/dnd/dnd_announcements.ts:95
 msgid "Link order updated."
 msgstr "Ordre des liens mis à jour."
 
-#: inertia/lib/dnd/dnd_announcements.ts:63
+#: inertia/lib/dnd/dnd_announcements.ts:66
 msgid "Link over another collection."
 msgstr "Lien au-dessus d'une autre collection."
 
@@ -1073,7 +1079,7 @@ msgstr "Se connecter et annuler la suppression"
 msgid "Login"
 msgstr "Connexion"
 
-#: inertia/components/common/navigation/account_menu.tsx:121
+#: inertia/components/common/navigation/account_menu.tsx:79
 msgid "Logout"
 msgstr "Déconnexion"
 
@@ -1118,7 +1124,7 @@ msgstr "Mosaïque"
 msgid "Move"
 msgstr "Déplacer"
 
-#: inertia/components/dashboard/collections/collapsible_section_header.tsx:73
+#: inertia/components/dashboard/collections/collapsible_section_header.tsx:74
 msgid "Move down"
 msgstr "Descendre"
 
@@ -1126,17 +1132,17 @@ msgstr "Descendre"
 msgid "Move through results"
 msgstr "Naviguer dans les résultats"
 
-#: inertia/components/dashboard/collections/collapsible_section_header.tsx:66
+#: inertia/components/dashboard/collections/collapsible_section_header.tsx:67
 msgid "Move up"
 msgstr "Monter"
 
 #: inertia/components/dashboard/collections/collection_list.tsx:44
-#: inertia/lib/dnd/dnd_announcements.ts:19
+#: inertia/lib/dnd/dnd_announcements.ts:22
 msgid "My Private Collections"
 msgstr "Mes collections privées"
 
 #: inertia/components/dashboard/collections/collection_list.tsx:39
-#: inertia/lib/dnd/dnd_announcements.ts:17
+#: inertia/lib/dnd/dnd_announcements.ts:20
 msgid "My Public Collections"
 msgstr "Mes collections publiques"
 
@@ -1203,7 +1209,7 @@ msgstr "Nouveau mot de passe"
 msgid "New token created"
 msgstr "Nouveau jeton créé"
 
-#: inertia/components/common/announcement_banner.tsx:40
+#: inertia/components/common/announcement_banner.tsx:46
 msgid "New version {majorVersion} is here."
 msgstr "La version {majorVersion} est arrivée."
 
@@ -1224,11 +1230,11 @@ msgstr "Pas encore de compte ? <0>Créez-en un</0>"
 msgid "No active sessions"
 msgstr "Aucune session active"
 
-#: inertia/components/dashboard/forms/form_link_collections_field.tsx:96
+#: inertia/components/dashboard/forms/form_link_collections_field.tsx:95
 msgid "No collection selected. This link goes to your Inbox."
 msgstr "Aucune collection sélectionnée. Ce lien ira dans votre Inbox."
 
-#: inertia/components/dashboard/forms/form_link_collections_field.tsx:90
+#: inertia/components/dashboard/forms/form_link_collections_field.tsx:89
 msgid "No collections match your search."
 msgstr "Aucune collection ne correspond à votre recherche."
 
@@ -1316,7 +1322,7 @@ msgstr "Page non trouvée"
 msgid "Password"
 msgstr "Mot de passe"
 
-#: inertia/components/admin/users/pending_deletion_badge.tsx:39
+#: inertia/components/admin/users/pending_deletion_badge.tsx:30
 msgid "Pending deletion"
 msgstr "Suppression en attente"
 
@@ -1325,11 +1331,11 @@ msgid "Personal Data"
 msgstr "Données personnelles"
 
 #. placeholder {0}: sectionLabel(data.section)
-#: inertia/lib/dnd/dnd_announcements.ts:38
+#: inertia/lib/dnd/dnd_announcements.ts:41
 msgid "Picked up collection in {0}."
 msgstr "Collection saisie dans {0}."
 
-#: inertia/lib/dnd/dnd_announcements.ts:41
+#: inertia/lib/dnd/dnd_announcements.ts:44
 msgid "Picked up link."
 msgstr "Lien saisi."
 
@@ -1428,13 +1434,13 @@ msgstr "Supprimer"
 msgid "Remove from favorites"
 msgstr "Supprimer des favoris"
 
-#: inertia/lib/dnd/dnd_announcements.ts:73
-#: inertia/lib/dnd/dnd_announcements.ts:83
-#: inertia/lib/dnd/dnd_announcements.ts:97
+#: inertia/lib/dnd/dnd_announcements.ts:76
+#: inertia/lib/dnd/dnd_announcements.ts:86
+#: inertia/lib/dnd/dnd_announcements.ts:100
 msgid "Reorder cancelled."
 msgstr "Réorganisation annulée."
 
-#: inertia/components/common/navigation/account_menu.tsx:106
+#: inertia/components/common/navigation/account_menu.tsx:64
 msgid "Replay the tour"
 msgstr "Revoir la visite"
 
@@ -1491,8 +1497,7 @@ msgid "Save name"
 msgstr "Enregistrer le nom"
 
 #: inertia/components/dashboard/headers/quick_actions_content.tsx:41
-#: inertia/components/dashboard/sidebar/sidebar_header.tsx:60
-#: inertia/components/dashboard/sidebar/sidebar_header.tsx:65
+#: inertia/components/dashboard/sidebar/sidebar_header.tsx:44
 #: inertia/components/tour/dashboard_tour.tsx:22
 #: inertia/hooks/use_dashboard_modals.tsx:73
 msgid "Search"
@@ -1503,15 +1508,11 @@ msgstr "Rechercher"
 msgid "Search collections"
 msgstr "Rechercher des collections"
 
-#: inertia/components/dashboard/search/search_button.tsx:21
-msgid "Search..."
-msgstr "Rechercher..."
-
-#: inertia/components/dashboard/collections/collapsible_section_header.tsx:116
+#: inertia/components/dashboard/collections/collapsible_section_header.tsx:117
 msgid "Section options"
 msgstr "Options de la section"
 
-#: inertia/components/common/announcement_banner.tsx:47
+#: inertia/components/common/announcement_banner.tsx:53
 msgid "See what's new"
 msgstr "Voir les nouveautés"
 
@@ -1568,7 +1569,7 @@ msgstr "Définir un mot de passe"
 msgid "Set my password"
 msgstr "Définir mon mot de passe"
 
-#: inertia/components/common/navigation/account_menu.tsx:96
+#: inertia/components/common/navigation/account_menu.tsx:54
 #: inertia/pages/user_settings/show.tsx:19
 #: inertia/pages/user_settings/show.tsx:37
 msgid "Settings"
@@ -1791,11 +1792,6 @@ msgstr "Cette page n'existe pas."
 msgid "To access certain features of MyLinks, you will need to create a user account. You are responsible for the confidentiality of your account and credentials."
 msgstr "Pour accéder à certaines fonctionnalités de MyLinks, vous devrez créer un compte utilisateur. Vous êtes responsable de la confidentialité de votre compte et de vos identifiants."
 
-#: inertia/components/dashboard/sidebar/sidebar_header.tsx:27
-#: inertia/components/dashboard/sidebar/sidebar_header.tsx:36
-msgid "Toggle sidebar"
-msgstr "Afficher ou replier la barre latérale"
-
 #: inertia/components/api_tokens/api_tokens_table.tsx:63
 msgid "Token"
 msgstr "Jeton"
@@ -1826,7 +1822,7 @@ msgstr "Essayez d'ajuster vos critères de recherche"
 msgid "Type it once more"
 msgstr "Saisissez-le à nouveau"
 
-#: inertia/components/admin/users/email_verification_badge.tsx:34
+#: inertia/components/admin/users/email_verification_badge.tsx:24
 msgid "Unconfirmed"
 msgstr "Non confirmée"
 
@@ -1859,7 +1855,7 @@ msgstr "URL"
 msgid "Use of the Service"
 msgstr "Utilisation du service"
 
-#: inertia/components/common/user_badge_role.tsx:19
+#: inertia/components/common/user_badge_role.tsx:11
 msgid "User"
 msgstr "Utilisateur"
 

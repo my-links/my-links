@@ -2,7 +2,7 @@ import type { PageProps } from '@adonisjs/inertia/types';
 import { usePage } from '@inertiajs/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { ClientOnly, IconButton } from '@minimalstuff/ui';
+import { ClientOnly, Notice } from '@minimalstuff/ui';
 
 import { PROJECT_CHANGELOG_URL } from '~/consts/project';
 import { useAnnouncementStore } from '~/stores/announcement_store';
@@ -35,26 +35,23 @@ function AnnouncementBannerContent() {
 	const handleDismiss = () => dismiss(majorVersion);
 
 	return (
-		<div className="flex w-full items-center justify-center gap-3 bg-brand dark:bg-brand-dark px-4 py-2 text-sm text-paper">
-			<p>
-				<Trans>New version {majorVersion} is here.</Trans>{' '}
-				<a
-					href={PROJECT_CHANGELOG_URL}
-					target="_blank"
-					rel="noreferrer"
-					className="font-medium underline underline-offset-2 hover:no-underline"
-				>
-					<Trans>See what's new</Trans>
-				</a>
-			</p>
-			<IconButton
-				icon="i-ant-design-close-outlined"
-				size="sm"
-				unstyled
-				className="text-paper hover:bg-white/10 rounded-md"
-				aria-label={t`Dismiss`}
-				onClick={handleDismiss}
-			/>
-		</div>
+		<Notice
+			as="output"
+			tone="info"
+			icon="i-mdi-party-popper"
+			onDismiss={handleDismiss}
+			dismissLabel={t`Dismiss`}
+			className="w-full justify-center rounded-none"
+		>
+			<Trans>New version {majorVersion} is here.</Trans>{' '}
+			<a
+				href={PROJECT_CHANGELOG_URL}
+				target="_blank"
+				rel="noreferrer"
+				className="font-medium underline underline-offset-2 hover:no-underline"
+			>
+				<Trans>See what's new</Trans>
+			</a>
+		</Notice>
 	);
 }

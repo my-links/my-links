@@ -1,8 +1,9 @@
+import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
+import { SegmentedControl } from '@minimalstuff/ui';
 
 import { SUPPORTED_LOCALES } from '~/consts/i18n';
 import { dynamicActivate, persistLocale, type Locale } from '~/i18n/index';
-import { cn } from '~/lib/cn';
 
 const LOCALE_LABELS: Record<Locale, string> = {
 	en: 'EN',
@@ -14,6 +15,12 @@ const LOCALE_FLAG_CLASSES: Record<Locale, string> = {
 	fr: 'i-twemoji:flag-france',
 } as const;
 
+const LOCALE_OPTIONS = SUPPORTED_LOCALES.map((locale) => ({
+	value: locale,
+	label: LOCALE_LABELS[locale],
+	icon: LOCALE_FLAG_CLASSES[locale],
+}));
+
 export function LocaleSwitcher() {
 	const { i18n } = useLingui();
 
@@ -22,26 +29,15 @@ export function LocaleSwitcher() {
 		persistLocale(locale);
 	};
 
-	const handleSelectLocale = (locale: Locale) => () =>
-		void handleLocaleChange(locale);
+	const handleChange = (locale: Locale) => void handleLocaleChange(locale);
 
 	return (
-		<div className="flex items-center gap-1 p-1 rounded-lg bg-gray-100 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600">
-			{SUPPORTED_LOCALES.map((locale) => (
-				<button
-					key={locale}
-					onClick={handleSelectLocale(locale)}
-					className={cn(
-						'px-2.5 py-1.5 rounded-md transition-all duration-200 cursor-pointer flex items-center justify-center',
-						i18n.locale === locale
-							? 'bg-white dark:bg-gray-600 shadow-sm'
-							: 'opacity-60 hover:opacity-100'
-					)}
-					aria-label={`Switch to ${LOCALE_LABELS[locale]}`}
-				>
-					<div className={cn(LOCALE_FLAG_CLASSES[locale], 'w-5 h-5')} />
-				</button>
-			))}
-		</div>
+		<SegmentedControl
+			legend={t`Language`}
+			hideLegend
+			options={LOCALE_OPTIONS}
+			value={i18n.locale as Locale}
+			onChange={handleChange}
+		/>
 	);
 }

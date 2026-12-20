@@ -1,15 +1,10 @@
-import { cn } from '~/lib/cn';
+import { Badge } from '@minimalstuff/ui';
 
 type AuthEventTypeBadgeProps = {
 	type: string;
 };
 
 const REFUSAL_MARKERS = ['failed', 'blocked', 'revoked', 'cancelled'];
-
-const NEUTRAL_CLASS =
-	'bg-gray-100 text-gray-700 dark:bg-gray-700/50 dark:text-gray-300';
-const REFUSAL_CLASS =
-	'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
 
 /**
  * The event, spelled the way the database stores it.
@@ -23,14 +18,14 @@ const REFUSAL_CLASS =
 export const AuthEventTypeBadge = ({
 	type,
 }: Readonly<AuthEventTypeBadgeProps>) => (
-	<span
-		className={cn(
-			'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono',
+	<Badge
+		color={
 			REFUSAL_MARKERS.some((marker) => type.includes(marker))
-				? REFUSAL_CLASS
-				: NEUTRAL_CLASS
-		)}
+				? 'danger'
+				: 'neutral'
+		}
+		className="font-mono"
 	>
 		{type}
-	</span>
+	</Badge>
 );
