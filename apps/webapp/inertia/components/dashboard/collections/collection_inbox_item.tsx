@@ -62,6 +62,7 @@ export function CollectionInboxItem({
 					'bg-blue-100/50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
 			)}
 			title={isRail ? undefined : collection.name}
+			aria-label={isRail ? collection.name : undefined}
 			onClick={handleClick}
 		>
 			<div className="w-5 h-5 flex-shrink-0 i-ant-design-inbox-outlined" />

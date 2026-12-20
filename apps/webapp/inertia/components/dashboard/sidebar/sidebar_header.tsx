@@ -26,7 +26,7 @@ export function SidebarHeader({ onOpenSearch }: Readonly<SidebarHeaderProps>) {
 					>
 						<img
 							src="/logo.png"
-							alt="MyLinks's logo"
+							alt=""
 							referrerPolicy="no-referrer"
 							className="h-8"
 						/>

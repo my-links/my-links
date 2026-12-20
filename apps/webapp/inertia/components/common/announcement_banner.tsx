@@ -36,7 +36,6 @@ function AnnouncementBannerContent() {
 
 	return (
 		<Notice
-			as="output"
 			tone="info"
 			icon="i-mdi-party-popper"
 			onDismiss={handleDismiss}

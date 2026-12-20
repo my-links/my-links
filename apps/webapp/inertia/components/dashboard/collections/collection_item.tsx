@@ -90,6 +90,7 @@ export function CollectionItem({
 			onContextMenu={handleContextMenu}
 			onClick={handleClick}
 			title={isRail ? undefined : collection.name}
+			aria-label={isRail ? collection.name : undefined}
 			{...dragAttributes}
 			{...dragListeners}
 		>
