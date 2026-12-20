@@ -7,11 +7,11 @@ import {
 	verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import {
+	ConfirmModal,
 	ContextMenu,
 	IconButton,
 	MenuItem,
 	Modal,
-	ConfirmModal,
 	Tooltip,
 } from '@minimalstuff/ui';
 import clsx from 'clsx';
@@ -19,7 +19,6 @@ import clsx from 'clsx';
 import { EditCollectionModal } from '@/components/collections/edit_collection_modal';
 import { LinkRow } from '@/components/collections/link_row';
 import { KebabMenu } from '@/components/common/kebab_menu';
-import { KebabMenuItem } from '@/components/common/kebab_menu_item';
 import { CreateLinkModal } from '@/components/links/create_link_modal';
 import { useCollections } from '@/hooks/use_collections';
 import { useDeleteCollection } from '@/hooks/use_delete_collection';
@@ -149,16 +148,12 @@ export function CollectionSectionBody({
 				{/* The default (Inbox) collection can't be renamed or deleted. */}
 				{!collection.isDefault && (
 					<KebabMenu label={`Actions for ${collection.name}`}>
-						<KebabMenuItem icon="i-octicon-pencil" onClick={handleEdit}>
+						<MenuItem icon="i-octicon-pencil" onClick={handleEdit}>
 							Edit
-						</KebabMenuItem>
-						<KebabMenuItem
-							icon="i-ion-trash-outline"
-							onClick={handleDelete}
-							isDanger
-						>
+						</MenuItem>
+						<MenuItem icon="i-ion-trash-outline" onClick={handleDelete} danger>
 							Delete
-						</KebabMenuItem>
+						</MenuItem>
 					</KebabMenu>
 				)}
 			</div>

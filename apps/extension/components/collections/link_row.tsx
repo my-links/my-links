@@ -1,12 +1,11 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { ContextMenu, MenuItem, Modal, ConfirmModal } from '@minimalstuff/ui';
+import { ConfirmModal, ContextMenu, MenuItem, Modal } from '@minimalstuff/ui';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { toast } from 'sonner';
 
 import { LinkFavicon } from '@/components/collections/link_favicon';
 import { KebabMenu } from '@/components/common/kebab_menu';
-import { KebabMenuItem } from '@/components/common/kebab_menu_item';
 import { EditLinkModal } from '@/components/links/edit_link_modal';
 import { useCollections } from '@/hooks/use_collections';
 import { useDeleteLink } from '@/hooks/use_delete_link';
@@ -157,19 +156,15 @@ export function LinkRow({ link, collectionId }: Readonly<LinkRowProps>) {
 				</a>
 				<div className="pointer-events-none absolute inset-y-0 right-0 flex items-center py-1 pl-2 pr-1 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
 					<KebabMenu label={`Actions for ${link.name}`}>
-						<KebabMenuItem icon="i-octicon-copy-16" onClick={handleCopyLink}>
+						<MenuItem icon="i-octicon-copy-16" onClick={handleCopyLink}>
 							Copy link
-						</KebabMenuItem>
-						<KebabMenuItem icon="i-octicon-pencil" onClick={handleEdit}>
+						</MenuItem>
+						<MenuItem icon="i-octicon-pencil" onClick={handleEdit}>
 							Edit
-						</KebabMenuItem>
-						<KebabMenuItem
-							icon="i-ion-trash-outline"
-							onClick={handleDelete}
-							isDanger
-						>
+						</MenuItem>
+						<MenuItem icon="i-ion-trash-outline" onClick={handleDelete} danger>
 							Delete
-						</KebabMenuItem>
+						</MenuItem>
 					</KebabMenu>
 				</div>
 			</div>

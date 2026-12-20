@@ -3,7 +3,6 @@ import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
 import { KebabMenu } from '@/components/common/kebab_menu';
-import { KebabMenuItem } from '@/components/common/kebab_menu_item';
 
 type CollapsibleSectionProps = {
 	title: string;
@@ -83,20 +82,20 @@ export function CollapsibleSection({
 				</button>
 				<div className="opacity-0 transition-opacity group-hover:opacity-100">
 					<KebabMenu label={`${title} section options`}>
-						<KebabMenuItem
+						<MenuItem
 							icon="i-ant-design-up-outlined"
 							onClick={onMoveUp}
 							disabled={!canMoveUp}
 						>
 							Move up
-						</KebabMenuItem>
-						<KebabMenuItem
+						</MenuItem>
+						<MenuItem
 							icon="i-ant-design-down-outlined"
 							onClick={onMoveDown}
 							disabled={!canMoveDown}
 						>
 							Move down
-						</KebabMenuItem>
+						</MenuItem>
 					</KebabMenu>
 				</div>
 			</ContextMenu>
