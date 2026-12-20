@@ -395,8 +395,8 @@ msgstr "Collection au-dessus de {0}."
 msgid "Collections"
 msgstr "Collections"
 
-#. placeholder {0}: selectableCollections.length
-#: inertia/components/dashboard/forms/form_link_collections_field.tsx:55
+#. placeholder {0}: options.length
+#: inertia/components/dashboard/forms/form_link_collections_field.tsx:42
 msgid "Collections ({0})"
 msgstr "Collections ({0})"
 
@@ -576,7 +576,7 @@ msgid "Delete a collection"
 msgstr "Supprimer une collection"
 
 #: inertia/components/dashboard/links/link_menu_items.tsx:72
-#: inertia/hooks/use_link_actions.tsx:54
+#: inertia/hooks/use_link_actions.tsx:55
 msgid "Delete a link"
 msgstr "Supprimer un lien"
 
@@ -1227,11 +1227,11 @@ msgstr "Pas encore de compte ? <0>Créez-en un</0>"
 msgid "No active sessions"
 msgstr "Aucune session active"
 
-#: inertia/components/dashboard/forms/form_link_collections_field.tsx:95
+#: inertia/components/dashboard/forms/form_link_collections_field.tsx:45
 msgid "No collection selected. This link goes to your Inbox."
 msgstr "Aucune collection sélectionnée. Ce lien ira dans votre Inbox."
 
-#: inertia/components/dashboard/forms/form_link_collections_field.tsx:89
+#: inertia/components/dashboard/forms/form_link_collections_field.tsx:53
 msgid "No collections match your search."
 msgstr "Aucune collection ne correspond à votre recherche."
 
@@ -1499,8 +1499,7 @@ msgstr "Enregistrer le nom"
 msgid "Search"
 msgstr "Rechercher"
 
-#: inertia/components/dashboard/forms/form_link_collections_field.tsx:62
-#: inertia/components/dashboard/forms/form_link_collections_field.tsx:63
+#: inertia/components/dashboard/forms/form_link_collections_field.tsx:52
 msgid "Search collections"
 msgstr "Rechercher des collections"
 
@@ -1519,6 +1518,10 @@ msgstr "Découvrez où se trouvent vos collections, la recherche et les actions 
 #: inertia/components/dashboard/views/dashboard_content.tsx:18
 msgid "Select a collection to view its links"
 msgstr "Sélectionnez une collection pour voir ses liens"
+
+#: inertia/components/dashboard/forms/form_link_collections_field.tsx:51
+msgid "Select collections"
+msgstr "Choisir des collections"
 
 #: inertia/components/user_settings/import_form.tsx:28
 msgid "Select JSON file"
