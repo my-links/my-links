@@ -6,12 +6,16 @@ import type {
 } from '@dnd-kit/core';
 import type { Data } from '@generated/data';
 import { usePage } from '@inertiajs/react';
-import { Tooltip } from '@minimalstuff/ui';
 import { useRef, type MouseEvent } from 'react';
 
 import type { CollectionControlsRef } from '~/components/dashboard/collections/collection_controls';
 import { CollectionControls } from '~/components/dashboard/collections/collection_controls';
-import { RAIL_ITEM_CLASS } from '~/consts/sidebar';
+import {
+	EXPANDED_ITEM_CLASS,
+	EXPANDED_LABEL_CLASS,
+	RAIL_ITEM_CLASS,
+	RAIL_LABEL_CLASS,
+} from '~/consts/sidebar';
 import { useIsMobile } from '~/hooks/use_is_mobile';
 import { useSidebarMode } from '~/hooks/use_sidebar_mode';
 import { cn } from '~/lib/cn';
@@ -80,8 +84,8 @@ export function CollectionItem({
 			routeParams={{ id: collection.id }}
 			preserveScroll
 			className={cn(
-				'relative flex items-center gap-3 py-2 rounded-md transition-colors group',
-				isRail ? RAIL_ITEM_CLASS : 'px-4',
+				'relative flex items-center rounded-md transition-colors group',
+				isRail ? RAIL_ITEM_CLASS : EXPANDED_ITEM_CLASS,
 				'hover:bg-white/50 dark:hover:bg-gray-800/50',
 				'text-gray-700 dark:text-gray-300',
 				isActive &&
@@ -110,7 +114,9 @@ export function CollectionItem({
 					)}
 				/>
 			)}
-			{!isRail && <span className="truncate flex-1">{collection.name}</span>}
+			<span className={isRail ? RAIL_LABEL_CLASS : EXPANDED_LABEL_CLASS}>
+				{collection.name}
+			</span>
 			<CollectionControls
 				ref={collectionControlsRef}
 				collection={collection}
@@ -119,15 +125,5 @@ export function CollectionItem({
 		</Link>
 	);
 
-	return isRail ? (
-		<Tooltip
-			content={collection.name}
-			position="right"
-			className="!flex !justify-center"
-		>
-			{collectionLink}
-		</Tooltip>
-	) : (
-		collectionLink
-	);
+	return collectionLink;
 }

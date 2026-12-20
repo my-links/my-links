@@ -4,9 +4,13 @@ import type { Data } from '@generated/data';
 import { usePage } from '@inertiajs/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { Tooltip } from '@minimalstuff/ui';
 
-import { RAIL_ITEM_CLASS } from '~/consts/sidebar';
+import {
+	EXPANDED_ITEM_CLASS,
+	EXPANDED_LABEL_CLASS,
+	RAIL_ITEM_CLASS,
+	RAIL_LABEL_CLASS,
+} from '~/consts/sidebar';
 import { useIsMobile } from '~/hooks/use_is_mobile';
 import { useSidebarMode } from '~/hooks/use_sidebar_mode';
 import { cn } from '~/lib/cn';
@@ -38,8 +42,8 @@ export function CollectionFavoriteItem() {
 			preserveScroll
 			data-tour="favorites"
 			className={cn(
-				'flex items-center gap-3 py-2 rounded-md transition-colors',
-				isRail ? RAIL_ITEM_CLASS : 'px-4',
+				'flex items-center rounded-md transition-colors',
+				isRail ? RAIL_ITEM_CLASS : EXPANDED_ITEM_CLASS,
 				'hover:bg-white/50 dark:hover:bg-gray-800/50',
 				'text-gray-700 dark:text-gray-300',
 				isActive &&
@@ -55,23 +59,11 @@ export function CollectionFavoriteItem() {
 					isActive ? 'i-tabler-star-filled' : 'i-tabler-star'
 				)}
 			/>
-			{!isRail && (
-				<span className="truncate flex-1">
-					<Trans>Favorite</Trans>
-				</span>
-			)}
+			<span className={isRail ? RAIL_LABEL_CLASS : EXPANDED_LABEL_CLASS}>
+				<Trans>Favorite</Trans>
+			</span>
 		</Link>
 	);
 
-	return isRail ? (
-		<Tooltip
-			content={t`Favorite`}
-			position="right"
-			className="!flex !justify-center"
-		>
-			{favoriteLink}
-		</Tooltip>
-	) : (
-		favoriteLink
-	);
+	return favoriteLink;
 }
