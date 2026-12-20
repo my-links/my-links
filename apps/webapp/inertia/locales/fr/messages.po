@@ -576,7 +576,7 @@ msgid "Delete a collection"
 msgstr "Supprimer une collection"
 
 #: inertia/components/dashboard/links/link_menu_items.tsx:72
-#: inertia/hooks/use_link_actions.tsx:55
+#: inertia/hooks/use_link_actions.tsx:54
 msgid "Delete a link"
 msgstr "Supprimer un lien"
 
@@ -626,10 +626,10 @@ msgstr "Suppression demandée le {0}"
 msgid "Demote to member"
 msgstr "Rétrograder en membre"
 
-#: inertia/components/dashboard/forms/form_collection_content.tsx:103
-#: inertia/components/dashboard/forms/form_collection_content.tsx:107
-#: inertia/components/dashboard/forms/form_link_content.tsx:89
-#: inertia/components/dashboard/forms/form_link_content.tsx:93
+#: inertia/components/dashboard/forms/form_collection_content.tsx:98
+#: inertia/components/dashboard/forms/form_collection_content.tsx:102
+#: inertia/components/dashboard/forms/form_link_content.tsx:101
+#: inertia/components/dashboard/forms/form_link_content.tsx:105
 msgid "Description"
 msgstr "Description"
 
@@ -794,7 +794,7 @@ msgstr "Les favicons sont stockés sans aucun lien avec vous et supprimés dès 
 #: inertia/components/dashboard/collections/collection_favorite_item.tsx:52
 #: inertia/components/dashboard/collections/collection_favorite_item.tsx:53
 #: inertia/components/dashboard/collections/collection_favorite_item.tsx:63
-#: inertia/components/dashboard/forms/form_link_content.tsx:114
+#: inertia/components/dashboard/forms/form_link_content.tsx:73
 msgid "Favorite"
 msgstr "Favoris"
 
@@ -914,10 +914,6 @@ msgstr "Regroupez des liens similaires, en public ou en privé."
 #: inertia/lib/health.ts:45
 msgid "Heap memory"
 msgstr "Mémoire heap"
-
-#: inertia/components/dashboard/forms/form_collection_content.tsx:66
-msgid "Icon"
-msgstr "Icône"
 
 #: inertia/pages/privacy.tsx:217
 msgid "If you use the browser extension, it syncs your collections only while you are connected. It sends a link only when you save it, and reports visits to saved links opened from the extension. If you turn on the optional bookmark mirror, it uploads the bookmarks you save afterwards to your bookmarks bar and those you add to collection folders. It talks to this instance only and has no third-party service."
@@ -1182,10 +1178,10 @@ msgstr "MyLinks transforme vos onglets éparpillés en collections que vous pouv
 #: inertia/components/admin/users/users_table_columns.tsx:24
 #: inertia/components/api_tokens/api_tokens_table.tsx:46
 #: inertia/components/auth/register_form.tsx:28
-#: inertia/components/dashboard/forms/form_collection_content.tsx:89
-#: inertia/components/dashboard/forms/form_collection_content.tsx:94
-#: inertia/components/dashboard/forms/form_link_content.tsx:57
-#: inertia/components/dashboard/forms/form_link_content.tsx:62
+#: inertia/components/dashboard/forms/form_collection_content.tsx:66
+#: inertia/components/dashboard/forms/form_collection_content.tsx:71
+#: inertia/components/dashboard/forms/form_link_content.tsx:58
+#: inertia/components/dashboard/forms/form_link_content.tsx:63
 msgid "Name"
 msgstr "Nom"
 
@@ -1278,7 +1274,7 @@ msgstr "Plus anciens"
 msgid "One or more services are experiencing issues"
 msgstr "Un ou plusieurs services rencontrent des problèmes"
 
-#: inertia/components/dashboard/forms/form_collection_content.tsx:50
+#: inertia/components/dashboard/forms/form_collection_content.tsx:52
 msgid "Only you can see this collection"
 msgstr "Vous seul pouvez voir cette collection"
 
@@ -1349,7 +1345,7 @@ msgstr "Confidentialité"
 msgid "Privacy Policy of MyLinks"
 msgstr "Politique de confidentialité de MyLinks"
 
-#: inertia/components/dashboard/forms/form_collection_content.tsx:49
+#: inertia/components/dashboard/forms/form_collection_content.tsx:51
 msgid "Private"
 msgstr "Privé"
 
@@ -1363,7 +1359,7 @@ msgstr "Les collections privées ne sont visibles que par vous."
 msgid "Promote to administrator"
 msgstr "Promouvoir administrateur"
 
-#: inertia/components/dashboard/forms/form_collection_content.tsx:54
+#: inertia/components/dashboard/forms/form_collection_content.tsx:56
 msgid "Public"
 msgstr "Public"
 
@@ -1423,13 +1419,13 @@ msgstr "Inscription"
 msgid "Remembered it? <0>Sign in</0>"
 msgstr "Ça vous revient ? <0>Se connecter</0>"
 
-#: inertia/components/dashboard/forms/form_collection_content.tsx:82
-msgid "Remove"
-msgstr "Supprimer"
-
 #: inertia/components/dashboard/links/link_menu_items.tsx:46
 msgid "Remove from favorites"
 msgstr "Supprimer des favoris"
+
+#: inertia/components/dashboard/forms/form_collection_content.tsx:91
+msgid "Remove icon"
+msgstr "Retirer l'icône"
 
 #: inertia/lib/dnd/dnd_announcements.ts:76
 #: inertia/lib/dnd/dnd_announcements.ts:86
@@ -1706,7 +1702,7 @@ msgstr "l'app"
 msgid "The collection and use of personal data is governed by our Privacy Policy. Please refer to it for detailed information about how we collect, use, and protect your data."
 msgstr "La collecte et l'utilisation des données personnelles sont régies par notre Politique de confidentialité. Veuillez vous y référer pour des informations détaillées sur la manière dont nous collectons, utilisons et protégeons vos données."
 
-#: inertia/components/dashboard/forms/form_collection_content.tsx:55
+#: inertia/components/dashboard/forms/form_collection_content.tsx:57
 msgid "The content will be visible to everyone"
 msgstr "Le contenu sera visible par tous"
 
@@ -1845,8 +1841,8 @@ msgstr "Délier Google"
 msgid "Update"
 msgstr "Mettre à jour"
 
-#: inertia/components/dashboard/forms/form_link_content.tsx:71
-#: inertia/components/dashboard/forms/form_link_content.tsx:76
+#: inertia/components/dashboard/forms/form_link_content.tsx:83
+#: inertia/components/dashboard/forms/form_link_content.tsx:88
 msgid "URL"
 msgstr "URL"
 
@@ -1870,7 +1866,7 @@ msgstr "Version {appVersion}"
 msgid "Views"
 msgstr "Vues"
 
-#: inertia/components/dashboard/forms/form_collection_content.tsx:119
+#: inertia/components/dashboard/forms/form_collection_content.tsx:114
 msgid "Visibility"
 msgstr "Visibilité"
 

@@ -41,7 +41,7 @@ export function EmojiPicker({
 				onClick={handleTogglePicker}
 				disabled={disabled}
 				className={cn(
-					'w-12 h-12 flex items-center justify-center text-2xl border rounded-lg bg-white dark:bg-gray-800 transition-colors',
+					'h-[38px] w-[38px] flex items-center justify-center text-xl border rounded-lg bg-white dark:bg-gray-800 transition-colors',
 					disabled
 						? 'border-gray-300 dark:border-gray-600 cursor-not-allowed'
 						: 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500 cursor-pointer'
@@ -50,7 +50,7 @@ export function EmojiPicker({
 				{selectedEmoji ?? DEFAULT_EMOJI}
 			</button>
 			{showEmojiPicker && !disabled && (
-				<div className="absolute z-50 mt-2 left-0">
+				<div className="absolute z-50 mt-2 right-0">
 					<EmojiPickerReact
 						onEmojiClick={handleEmojiClick}
 						theme={Theme.AUTO}

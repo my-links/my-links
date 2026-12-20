@@ -1,10 +1,11 @@
 import type { Data } from '@generated/data';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { Button, Input, RadioOptions, Textarea } from '@minimalstuff/ui';
+import { IconButton, Input, RadioOptions, Textarea } from '@minimalstuff/ui';
 import type { ChangeEvent } from 'react';
 
 import { EmojiPicker } from '~/components/common/emoji_picker';
+import { useIsMobile } from '~/hooks/use_is_mobile';
 
 export type Visibility = Data.Collection['visibility'];
 
@@ -31,6 +32,7 @@ export function FormCollectionContent({
 	errors,
 	disableInputs = false,
 }: Readonly<FormCollectionContentProps>) {
+	const isMobile = useIsMobile();
 	const handleEmojiClick = (emoji: string | null) => setData('icon', emoji);
 	const handleRemoveIcon = () => setData('icon', null);
 
@@ -58,46 +60,39 @@ export function FormCollectionContent({
 
 	return (
 		<div className="space-y-4">
-			<div>
-				<label
-					htmlFor="icon"
-					className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
-				>
-					<Trans>Icon</Trans>
-				</label>
-				<div className="flex items-center gap-2">
+			<div className="flex items-start gap-2">
+				<Input
+					wrapperClassName="min-w-0 flex-1"
+					label={t`Name`}
+					type="text"
+					id="name"
+					value={data.name}
+					onChange={handleNameChange}
+					placeholder={t`Name`}
+					error={Array.isArray(errors?.name) ? errors.name[0] : errors?.name}
+					disabled={disableInputs}
+					readOnly={disableInputs}
+					autoFocus
+					required
+				/>
+				<div className="mt-6 flex shrink-0 items-center gap-1">
 					<EmojiPicker
 						selectedEmoji={data.icon}
 						setSelectedEmoji={handleEmojiClick}
 						disabled={disableInputs}
 					/>
 					{data.icon && !disableInputs && (
-						<Button
-							variant="outline"
+						<IconButton
+							icon="i-mdi-close"
+							variant="ghost"
 							color="neutral"
 							size="sm"
-							type="button"
 							onClick={handleRemoveIcon}
-						>
-							<Trans>Remove</Trans>
-						</Button>
+							aria-label={t`Remove icon`}
+						/>
 					)}
 				</div>
 			</div>
-
-			<Input
-				label={t`Name`}
-				type="text"
-				id="name"
-				value={data.name}
-				onChange={handleNameChange}
-				placeholder={t`Name`}
-				error={Array.isArray(errors?.name) ? errors.name[0] : errors?.name}
-				disabled={disableInputs}
-				readOnly={disableInputs}
-				autoFocus
-				required
-			/>
 
 			<Textarea
 				label={t`Description`}
@@ -120,7 +115,7 @@ export function FormCollectionContent({
 				options={visibilityOptions}
 				value={data.visibility}
 				onChange={handleVisibilityChange}
-				orientation="horizontal"
+				orientation={isMobile ? 'vertical' : 'horizontal'}
 				disabled={disableInputs}
 				required
 			/>

@@ -1,7 +1,7 @@
 import type { Data } from '@generated/data';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { Checkbox, Input, Textarea } from '@minimalstuff/ui';
+import { IconButton, Input, Textarea } from '@minimalstuff/ui';
 import type { ChangeEvent } from 'react';
 
 import { FormLinkCollectionsField } from '~/components/dashboard/forms/form_link_collections_field';
@@ -41,8 +41,7 @@ export function FormLinkContent({
 	const handleDescriptionChange = (event: ChangeEvent<HTMLTextAreaElement>) =>
 		setData('description', event.target.value);
 
-	const handleFavoriteChange = (event: ChangeEvent<HTMLInputElement>) =>
-		setData('favorite', event.target.checked);
+	const handleFavoriteToggle = () => setData('favorite', !data.favorite);
 
 	const handleCollectionIdsChange = (collectionIds: number[]) =>
 		setData('collectionIds', collectionIds);
@@ -53,19 +52,32 @@ export function FormLinkContent({
 
 	return (
 		<div className="space-y-4">
-			<Input
-				label={t`Name`}
-				type="text"
-				id="name"
-				value={data.name}
-				onChange={handleNameChange}
-				placeholder={t`Name`}
-				error={Array.isArray(errors?.name) ? errors.name[0] : errors?.name}
-				disabled={disableInputs}
-				readOnly={disableInputs}
-				autoFocus
-				required
-			/>
+			<div className="flex items-start gap-2">
+				<Input
+					wrapperClassName="min-w-0 flex-1"
+					label={t`Name`}
+					type="text"
+					id="name"
+					value={data.name}
+					onChange={handleNameChange}
+					placeholder={t`Name`}
+					error={Array.isArray(errors?.name) ? errors.name[0] : errors?.name}
+					disabled={disableInputs}
+					readOnly={disableInputs}
+					autoFocus
+					required
+				/>
+				<IconButton
+					icon={data.favorite ? 'i-tabler-star-filled' : 'i-tabler-star'}
+					onClick={handleFavoriteToggle}
+					aria-label={t`Favorite`}
+					aria-pressed={data.favorite}
+					variant="subtle"
+					color={data.favorite ? 'warning' : 'neutral'}
+					disabled={disableInputs}
+					className="mt-6 shrink-0"
+				/>
+			</div>
 
 			<Input
 				label={t`URL`}
@@ -107,19 +119,6 @@ export function FormLinkContent({
 				onChange={handleCollectionIdsChange}
 				error={collectionsError}
 				disabled={disableInputs}
-			/>
-
-			<Checkbox
-				id="favorite"
-				label={<Trans>Favorite</Trans>}
-				checked={data.favorite}
-				onChange={handleFavoriteChange}
-				disabled={disableInputs}
-				error={
-					Array.isArray(errors?.favorite)
-						? errors.favorite[0]
-						: errors?.favorite
-				}
 			/>
 		</div>
 	);
