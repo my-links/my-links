@@ -1,0 +1,4 @@
+run = "mise exec -- sh -c 'cd apps/webapp && ENV_PATH=../.. node ace migration:run --force && ENV_PATH=../.. exec node ace serve --hmr'"
+
+[env]
+APP_URL = "http://${DEVSLOT_HOST}:${PORT}"
