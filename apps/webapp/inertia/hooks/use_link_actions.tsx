@@ -39,6 +39,7 @@ export function useLinkActions(
 		const handleClose = () => Modal.end(call, undefined);
 		const call = Modal.call({
 			title: <Trans>Edit a link</Trans>,
+			size: 'full',
 			children: (
 				<EditLinkModal link={linkWithCollections} onClose={handleClose} />
 			),
