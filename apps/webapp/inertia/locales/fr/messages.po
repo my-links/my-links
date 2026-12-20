@@ -348,7 +348,7 @@ msgstr "Chrome ou un autre navigateur Chromium"
 msgid "Clear"
 msgstr "Effacer"
 
-#: inertia/components/dashboard/headers/dashboard_header_actions.tsx:45
+#: inertia/components/dashboard/headers/dashboard_header_actions.tsx:27
 msgid "Click to copy link"
 msgstr "Cliquer pour copier le lien"
 
@@ -390,7 +390,7 @@ msgid "Collection over {0}."
 msgstr "Collection au-dessus de {0}."
 
 #: inertia/components/admin/users/users_table_columns.tsx:60
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:58
+#: inertia/components/dashboard/headers/quick_actions_content.tsx:49
 #: inertia/pages/dashboard.tsx:61
 msgid "Collections"
 msgstr "Collections"
@@ -442,7 +442,7 @@ msgstr "Continuer avec Google"
 msgid "Copied"
 msgstr "Copié"
 
-#: inertia/components/dashboard/headers/dashboard_header_actions.tsx:46
+#: inertia/components/dashboard/headers/dashboard_header_actions.tsx:28
 msgid "Copied!"
 msgstr "Copié !"
 
@@ -476,22 +476,22 @@ msgid "Create a new API token to access the API"
 msgstr "Créez un nouveau jeton API pour accéder à l'API"
 
 #. placeholder {0}: !isMobile && <Kbd>{KEYS.OPEN_CREATE_COLLECTION_KEY}</Kbd>
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:76
+#: inertia/components/dashboard/headers/quick_actions_content.tsx:67
 msgid "Create collection {0}"
 msgstr "Créer une collection {0}"
 
 #. placeholder {0}: KEYS.OPEN_CREATE_COLLECTION_KEY
-#: inertia/components/dashboard/headers/dashboard_header_actions.tsx:74
+#: inertia/components/dashboard/headers/dashboard_header_actions.tsx:56
 msgid "Create collection <0>{0}</0>"
 msgstr "Créer une collection <0>{0}</0>"
 
 #. placeholder {0}: !isMobile && <Kbd>{KEYS.OPEN_CREATE_LINK_KEY}</Kbd>
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:50
+#: inertia/components/dashboard/headers/quick_actions_content.tsx:41
 msgid "Create link {0}"
 msgstr "Créer un lien {0}"
 
 #. placeholder {0}: KEYS.OPEN_CREATE_LINK_KEY
-#: inertia/components/dashboard/headers/dashboard_header_actions.tsx:62
+#: inertia/components/dashboard/headers/dashboard_header_actions.tsx:44
 msgid "Create link <0>{0}</0>"
 msgstr "Créer un lien <0>{0}</0>"
 
@@ -598,7 +598,7 @@ msgid "Delete accounts"
 msgstr "Supprimer les comptes"
 
 #: inertia/components/dashboard/collections/collection_menu_items.tsx:35
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:97
+#: inertia/components/dashboard/headers/quick_actions_content.tsx:88
 msgid "Delete collection"
 msgstr "Supprimer une collection"
 
@@ -687,7 +687,7 @@ msgid "Edit a link"
 msgstr "Modifier un lien"
 
 #: inertia/components/dashboard/collections/collection_menu_items.tsx:28
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:90
+#: inertia/components/dashboard/headers/quick_actions_content.tsx:81
 msgid "Edit collection"
 msgstr "Modifier une collection"
 
@@ -791,15 +791,15 @@ msgstr "Favicons"
 msgid "Favicons are stored without any link to you and are removed once no link uses that website any more. Your browser loads them through this instance only. Links to other websites do not send a referrer."
 msgstr "Les favicons sont stockés sans aucun lien avec vous et supprimés dès qu'aucun lien n'utilise plus ce site. Votre navigateur les charge uniquement via cette instance. Les liens vers d'autres sites n'envoient pas de référent."
 
-#: inertia/components/dashboard/collections/collection_favorite_item.tsx:48
-#: inertia/components/dashboard/collections/collection_favorite_item.tsx:49
-#: inertia/components/dashboard/collections/collection_favorite_item.tsx:60
-#: inertia/components/dashboard/collections/collection_favorite_item.tsx:68
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:52
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:53
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:63
 #: inertia/components/dashboard/forms/form_link_content.tsx:114
 msgid "Favorite"
 msgstr "Favoris"
 
 #: inertia/components/dashboard/headers/dashboard_header_title.tsx:17
+#: inertia/components/dashboard/headers/mobile_app_bar.tsx:31
 #: inertia/components/tour/dashboard_tour.tsx:30
 #: inertia/components/user_settings/preferences.tsx:42
 #: inertia/hooks/use_dashboard_page_title.ts:14
@@ -1048,7 +1048,7 @@ msgid "links"
 msgstr "liens"
 
 #: inertia/components/admin/users/users_table_columns.tsx:78
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:46
+#: inertia/components/dashboard/headers/quick_actions_content.tsx:37
 #: inertia/components/dashboard/search/search_link_results.tsx:23
 msgid "Links"
 msgstr "Liens"
@@ -1379,7 +1379,7 @@ msgstr "Les collections publiques d'un compte en attente de suppression sont mas
 msgid "Purge orphaned entries"
 msgstr "Purger les entrées orphelines"
 
-#: inertia/components/dashboard/headers/dashboard_quick_action.tsx:17
+#: inertia/components/dashboard/headers/dashboard_quick_action.tsx:31
 msgid "Quick Actions"
 msgstr "Actions rapides"
 
@@ -1493,7 +1493,6 @@ msgstr "Enregistrez-le avant de fermer l'onglet"
 msgid "Save name"
 msgstr "Enregistrer le nom"
 
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:41
 #: inertia/components/dashboard/sidebar/sidebar_header.tsx:48
 #: inertia/components/tour/dashboard_tour.tsx:22
 #: inertia/hooks/use_dashboard_modals.tsx:73
@@ -1576,7 +1575,7 @@ msgstr "Paramètres"
 msgid "Share a collection with one link"
 msgstr "Partagez une collection avec un seul lien"
 
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:67
+#: inertia/components/dashboard/headers/quick_actions_content.tsx:58
 msgid "Share collection"
 msgstr "Partager la collection"
 
@@ -1823,8 +1822,8 @@ msgstr "Saisissez-le à nouveau"
 msgid "Unconfirmed"
 msgstr "Non confirmée"
 
-#: inertia/components/dashboard/headers/dashboard_header.tsx:94
-#: inertia/components/dashboard/headers/quick_actions_content.tsx:104
+#: inertia/components/dashboard/headers/dashboard_header.tsx:106
+#: inertia/components/dashboard/headers/quick_actions_content.tsx:95
 #: inertia/pages/shared.tsx:89
 msgid "Unfollow"
 msgstr "Ne plus suivre"

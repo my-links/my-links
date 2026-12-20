@@ -1,5 +1,6 @@
 import { Trans } from '@lingui/react/macro';
-import { IconButton, Modal } from '@minimalstuff/ui';
+import { BottomSheet, IconButton } from '@minimalstuff/ui';
+import { useState } from 'react';
 
 import {
 	QuickActionsContent,
@@ -11,23 +12,28 @@ type DashboardQuickActionProps = Omit<QuickActionsContentProps, 'onClose'>;
 export function DashboardQuickAction(
 	props: Readonly<DashboardQuickActionProps>
 ) {
-	const handleOpen = () => {
-		const handleClose = () => Modal.end(call, undefined);
-		const call = Modal.call({
-			title: <Trans>Quick Actions</Trans>,
-			size: 'sm',
-			className: 'flex flex-col gap-4',
-			children: <QuickActionsContent {...props} onClose={handleClose} />,
-		});
-	};
+	const [isOpen, setIsOpen] = useState(false);
+
+	const handleOpen = () => setIsOpen(true);
+	const handleClose = () => setIsOpen(false);
 
 	return (
-		<IconButton
-			icon="i-ant-design-thunderbolt-outlined"
-			onClick={handleOpen}
-			aria-label="Quick actions"
-			variant="ghost"
-			className="flex-shrink-0 border border-gray-300/50 dark:border-gray-600/50"
-		/>
+		<>
+			<IconButton
+				icon="i-ant-design-thunderbolt-outlined"
+				onClick={handleOpen}
+				aria-label="Quick actions"
+				variant="ghost"
+			/>
+			<BottomSheet
+				isOpen={isOpen}
+				onClose={handleClose}
+				title={<Trans>Quick Actions</Trans>}
+			>
+				<div className="flex flex-col gap-4">
+					<QuickActionsContent {...props} onClose={handleClose} />
+				</div>
+			</BottomSheet>
+		</>
 	);
 }
