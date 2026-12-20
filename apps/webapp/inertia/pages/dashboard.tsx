@@ -60,7 +60,9 @@ function DashboardBody() {
 					<Sidebar
 						label={t`Collections`}
 						className="!bg-transparent"
-						headerClassName="pt-4 pb-2"
+						headerClassName="!px-2 pt-4 pb-0"
+						contentClassName="!px-2"
+						footerClassName="!mx-2"
 						as="aside"
 						collapsed="rail"
 						width={sidebarWidth}
