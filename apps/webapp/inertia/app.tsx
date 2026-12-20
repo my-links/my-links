@@ -1,5 +1,6 @@
 import { resolvePageComponent } from '@adonisjs/inertia/helpers';
 import { createInertiaApp } from '@inertiajs/react';
+import { startThemeSync } from '@minimalstuff/ui';
 import { isSSREnableForPage } from 'config-ssr';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 
@@ -7,6 +8,8 @@ import { DEFAULT_LOCALE } from '~/consts/i18n';
 import { PROJECT_NAME } from '~/consts/project';
 import { dynamicActivate, type Locale } from '~/i18n';
 import { PublicLayout } from '~/layouts/public_layout';
+
+startThemeSync();
 
 void createInertiaApp({
 	progress: { color: 'var(--colors-blue-500)', delay: 50 },

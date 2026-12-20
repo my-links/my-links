@@ -1,18 +1,14 @@
-import { useIsMobile } from '~/hooks/use_is_mobile';
-import { useDashboardLayoutStore } from '~/stores/dashboard_layout_store';
+import { useSidebar } from '@minimalstuff/ui';
 
-export type SidebarMode = 'hidden' | 'rail' | 'expanded';
+export type SidebarMode = 'rail' | 'expanded';
 
 /**
- * What collapsing the sidebar means depends on the viewport: on desktop it
- * shrinks to a rail of icons that stay clickable, on mobile it gets out of the
- * way entirely. The stored `sidebarOpen` flag drives both.
+ * Whether the dashboard sidebar column is collapsed to its rail. Over the page
+ * (small screens) the library shows the sidebar expanded, so this reads
+ * `expanded` there. Must be called under the dashboard `SidebarProvider`.
  */
 export function useSidebarMode(): SidebarMode {
-	const isMobile = useIsMobile();
-	const sidebarOpen = useDashboardLayoutStore((state) => state.sidebarOpen);
+	const { isCollapsed } = useSidebar();
 
-	if (sidebarOpen) return 'expanded';
-
-	return isMobile ? 'hidden' : 'rail';
+	return isCollapsed ? 'rail' : 'expanded';
 }

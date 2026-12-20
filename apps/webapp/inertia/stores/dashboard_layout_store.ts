@@ -5,15 +5,13 @@ import { MOBILE_BREAKPOINT } from '~/consts/breakpoints';
 
 const SIDEBAR_MIN_WIDTH = 200;
 const SIDEBAR_MAX_WIDTH = 500;
-const SIDEBAR_DEFAULT_WIDTH = 256;
-const SIDEBAR_RAIL_WIDTH = 64;
 
 type DashboardLayoutStore = {
 	sidebarOpen: boolean;
 	setSidebarOpen: (open: boolean) => void;
-	toggleSidebar: () => void;
-	sidebarWidth: number;
-	setSidebarWidth: (width: number) => void;
+	/** `undefined` means the library's default width. */
+	sidebarWidth: number | undefined;
+	setSidebarWidth: (width: number | undefined) => void;
 };
 
 const STORAGE_KEY = 'dashboard-layout-preferences';
@@ -28,16 +26,8 @@ export const useDashboardLayoutStore = create<DashboardLayoutStore>()(
 		(set) => ({
 			sidebarOpen: getDefaultSidebarOpen(),
 			setSidebarOpen: (open) => set({ sidebarOpen: open }),
-			toggleSidebar: () =>
-				set((state) => ({ sidebarOpen: !state.sidebarOpen })),
-			sidebarWidth: SIDEBAR_DEFAULT_WIDTH,
-			setSidebarWidth: (width) =>
-				set({
-					sidebarWidth: Math.max(
-						SIDEBAR_MIN_WIDTH,
-						Math.min(SIDEBAR_MAX_WIDTH, width)
-					),
-				}),
+			sidebarWidth: undefined,
+			setSidebarWidth: (width) => set({ sidebarWidth: width }),
 		}),
 		{
 			name: STORAGE_KEY,
@@ -62,9 +52,4 @@ export const useDashboardLayoutStore = create<DashboardLayoutStore>()(
 	)
 );
 
-export {
-	SIDEBAR_DEFAULT_WIDTH,
-	SIDEBAR_MAX_WIDTH,
-	SIDEBAR_MIN_WIDTH,
-	SIDEBAR_RAIL_WIDTH,
-};
+export { SIDEBAR_MAX_WIDTH, SIDEBAR_MIN_WIDTH };

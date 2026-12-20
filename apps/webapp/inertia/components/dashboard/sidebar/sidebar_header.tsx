@@ -1,12 +1,10 @@
 import { Link } from '@adonisjs/inertia/react';
 import { t } from '@lingui/core/macro';
-import { IconButton, Tooltip } from '@minimalstuff/ui';
+import { Kbd, SidebarButton, SidebarToggle } from '@minimalstuff/ui';
 
-import { SearchButton } from '~/components/dashboard/search/search_button';
 import { useSidebarMode } from '~/hooks/use_sidebar_mode';
 
 type SidebarHeaderProps = {
-	onToggleSidebar: () => void;
 	onOpenSearch: () => void;
 };
 
@@ -14,31 +12,13 @@ type SidebarHeaderProps = {
  * The rail has room for one thing on its top row, and it has to be the toggle
  * that gets the sidebar back: the logo steps aside for it rather than sharing.
  */
-export function SidebarHeader({
-	onToggleSidebar,
-	onOpenSearch,
-}: Readonly<SidebarHeaderProps>) {
+export function SidebarHeader({ onOpenSearch }: Readonly<SidebarHeaderProps>) {
 	const isRail = useSidebarMode() === 'rail';
 
-	const toggleButton = (
-		<IconButton
-			icon="i-ant-design-menu-outlined"
-			onClick={onToggleSidebar}
-			aria-label={t`Toggle sidebar`}
-			variant="ghost"
-		/>
-	);
-
 	return (
-		<div className="px-2 pt-4 pb-2 space-y-3">
-			{isRail ? (
-				<div className="flex justify-center">
-					<Tooltip content={t`Toggle sidebar`} position="right">
-						{toggleButton}
-					</Tooltip>
-				</div>
-			) : (
-				<div className="flex items-center justify-between gap-2">
+		<div className="space-y-3">
+			<div className="flex items-center justify-between gap-2">
+				{!isRail && (
 					<Link
 						route="home"
 						className="block hover:opacity-80 transition-opacity"
@@ -51,25 +31,18 @@ export function SidebarHeader({
 							className="h-8"
 						/>
 					</Link>
-					{toggleButton}
-				</div>
-			)}
+				)}
+				<SidebarToggle className={isRail ? 'mx-auto' : undefined} />
+			</div>
 
-			{isRail ? (
-				<div className="flex justify-center">
-					<Tooltip content={t`Search`} position="right">
-						<IconButton
-							icon="i-ion-search"
-							onClick={onOpenSearch}
-							data-tour="header-search"
-							aria-label={t`Search`}
-							variant="ghost"
-						/>
-					</Tooltip>
-				</div>
-			) : (
-				<SearchButton onClick={onOpenSearch} data-tour="header-search" />
-			)}
+			<SidebarButton
+				icon="i-ion-search"
+				onClick={onOpenSearch}
+				data-tour="header-search"
+				end={isRail ? undefined : <Kbd>Ctrl+K</Kbd>}
+			>
+				{t`Search`}
+			</SidebarButton>
 		</div>
 	);
 }

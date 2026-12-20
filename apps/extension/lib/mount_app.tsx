@@ -1,3 +1,4 @@
+import { startThemeSync } from '@minimalstuff/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import type { ComponentType } from 'react';
@@ -22,6 +23,8 @@ export class RootElementNotFoundError extends Error {
 export async function mountCollectionsApp(
 	AppComponent: ComponentType
 ): Promise<void> {
+	startThemeSync();
+
 	const rootElement = document.getElementById('root');
 	if (!rootElement) {
 		throw new RootElementNotFoundError();

@@ -6,6 +6,7 @@ import {
 	MenuItem,
 	MenuSeparator,
 	Modal,
+	SidebarMenu,
 	useThemeStore,
 	type MenuSide,
 } from '@minimalstuff/ui';
@@ -13,7 +14,6 @@ import {
 import { ShortcutsModal } from '~/components/common/modals/shortcuts_modal';
 import { AccountMenuExternalLinks } from '~/components/common/navigation/account_menu_external_links';
 import { AccountMenuThemeGroup } from '~/components/common/navigation/account_menu_theme_group';
-import { RAIL_ITEM_CLASS } from '~/consts/sidebar';
 import { useAuth } from '~/hooks/use_auth';
 import { cn } from '~/lib/cn';
 import { urlFor } from '~/lib/tuyau';
@@ -21,26 +21,13 @@ import { useTourStore } from '~/stores/tour_store';
 
 type AccountMenuProps = {
 	side?: MenuSide;
-	/** Shows the avatar alone, for the collapsed sidebar rail. */
-	iconOnly?: boolean;
 };
 
-/**
- * Everything that concerns the account rather than the content: preferences,
- * help, and the way out. `side` follows where it is anchored: `top` at the
- * foot of the sidebar, `bottom` in a header.
- */
-export function AccountMenu({
-	side = 'top',
-	iconOnly = false,
-}: Readonly<AccountMenuProps>) {
+/** The entries shared by the header menu and the sidebar menu. */
+function AccountMenuItems() {
 	const auth = useAuth();
 	const { theme, setTheme } = useThemeStore();
 	const { startTour } = useTourStore();
-
-	const fullname = auth.user?.fullname ?? '';
-	const chevronClass =
-		side === 'top' ? 'i-mdi-chevron-up' : 'i-mdi-chevron-down';
 
 	const handleOpenSettings = () => {
 		router.visit(urlFor('user.settings'));
@@ -62,36 +49,7 @@ export function AccountMenu({
 	};
 
 	return (
-		<Menu
-			side={side}
-			align="start"
-			trigger={
-				<button
-					type="button"
-					title={iconOnly ? fullname : undefined}
-					aria-label={iconOnly ? fullname : undefined}
-					className={cn(
-						'cursor-pointer flex items-center gap-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors',
-						iconOnly ? RAIL_ITEM_CLASS : 'w-full px-2 py-1.5'
-					)}
-				>
-					<Avatar name={fullname} size="sm" />
-					{!iconOnly && (
-						<>
-							<span className="flex-1 truncate text-left text-sm font-medium text-gray-900 dark:text-white">
-								{fullname}
-							</span>
-							<i
-								className={cn(
-									chevronClass,
-									'h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400'
-								)}
-							/>
-						</>
-					)}
-				</button>
-			}
-		>
+		<>
 			<MenuItem icon="i-mdi-cog" onClick={handleOpenSettings}>
 				<Trans>Settings</Trans>
 			</MenuItem>
@@ -120,6 +78,58 @@ export function AccountMenu({
 			<MenuItem icon="i-mdi-logout" danger onClick={handleLogout}>
 				<Trans>Logout</Trans>
 			</MenuItem>
+		</>
+	);
+}
+
+/** The account menu of the dashboard sidebar, collapsed with it. */
+export function SidebarAccountMenu() {
+	const auth = useAuth();
+
+	return (
+		<SidebarMenu
+			label={auth.user?.fullname ?? ''}
+			avatar={<Avatar name={auth.user?.fullname ?? ''} decorative size="xs" />}
+		>
+			<AccountMenuItems />
+		</SidebarMenu>
+	);
+}
+
+/**
+ * Everything that concerns the account rather than the content: preferences,
+ * help, and the way out. `side` follows where it is anchored: `top` at the
+ * foot of the sidebar, `bottom` in a header.
+ */
+export function AccountMenu({ side = 'bottom' }: Readonly<AccountMenuProps>) {
+	const auth = useAuth();
+	const fullname = auth.user?.fullname ?? '';
+	const chevronClass =
+		side === 'top' ? 'i-mdi-chevron-up' : 'i-mdi-chevron-down';
+
+	return (
+		<Menu
+			side={side}
+			align="start"
+			trigger={
+				<button
+					type="button"
+					className="cursor-pointer flex w-full items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"
+				>
+					<Avatar name={fullname} size="sm" />
+					<span className="flex-1 truncate text-left text-sm font-medium text-gray-900 dark:text-white">
+						{fullname}
+					</span>
+					<i
+						className={cn(
+							chevronClass,
+							'h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400'
+						)}
+					/>
+				</button>
+			}
+		>
+			<AccountMenuItems />
 		</Menu>
 	);
 }
