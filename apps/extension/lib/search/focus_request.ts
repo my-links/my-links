@@ -1,6 +1,6 @@
 import { storage } from 'wxt/utils/storage';
 
-import { SEARCH_FOCUS_REQUEST_TTL_MS } from './constants';
+import { SEARCH_FOCUS_REQUEST_TTL_MS } from '@/lib/search/constants';
 
 /**
  * When the keyboard shortcut last asked for the search field, or `null` when

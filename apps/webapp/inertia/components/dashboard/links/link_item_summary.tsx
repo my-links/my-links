@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 
-import { LinkFavicon } from './link_favicon';
+import { LinkFavicon } from '~/components/dashboard/links/link_favicon';
 import { cn } from '~/lib/cn';
 import { hasCollectionIds, type DisplayLink } from '~/lib/link';
 

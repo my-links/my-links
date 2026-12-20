@@ -4,12 +4,12 @@ import {
 	COLLECTION_SECTION,
 	type CollectionSection,
 	type LinkDragData,
-} from './dnd_types';
+} from '@/lib/dnd/dnd_types';
 import {
 	collectionIdForDropTarget,
 	isCollectionDragData,
 	isLinkDragData,
-} from './drag_data';
+} from '@/lib/dnd/drag_data';
 
 function sectionLabel(section: CollectionSection): string {
 	switch (section) {

@@ -281,8 +281,7 @@ export class FaviconHttpClient {
 					uri: proxyUri.toString(),
 					token: authorizationHeader,
 				});
-				// undici and @types/node ship distinct but runtime-compatible Dispatcher typings.
-				return proxyAgent as unknown as NonNullable<RequestInit['dispatcher']>;
+				return proxyAgent;
 			});
 		return this.dispatcher;
 	}

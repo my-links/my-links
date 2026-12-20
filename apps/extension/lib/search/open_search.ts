@@ -1,5 +1,5 @@
-import { requestSearchFocus } from './focus_request';
 import type { PanelApi } from '@/lib/panel/panel_api';
+import { requestSearchFocus } from '@/lib/search/focus_request';
 
 /**
  * Answers the keyboard shortcut: raise the panel and tell whichever MyLinks

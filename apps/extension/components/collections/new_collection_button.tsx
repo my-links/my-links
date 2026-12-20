@@ -1,6 +1,6 @@
 import { IconButton, Modal, Tooltip } from '@minimalstuff/ui';
 
-import { CreateCollectionModal } from './create_collection_modal';
+import { CreateCollectionModal } from '@/components/collections/create_collection_modal';
 
 export function NewCollectionButton() {
 	const handleClick = () => {

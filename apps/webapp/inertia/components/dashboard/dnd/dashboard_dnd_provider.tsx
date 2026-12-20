@@ -8,8 +8,8 @@ import {
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import type { ReactNode } from 'react';
 
-import { DashboardDragOverlay } from './dashboard_drag_overlay';
 import { DashboardDndContext } from '~/components/dashboard/dnd/dashboard_dnd_context';
+import { DashboardDragOverlay } from '~/components/dashboard/dnd/dashboard_drag_overlay';
 import { useDashboardDragHandlers } from '~/hooks/use_dashboard_drag_handlers';
 import { useDashboardProps } from '~/hooks/use_dashboard_props';
 import { useMoveCollectionToSection } from '~/hooks/use_move_collection_to_section';

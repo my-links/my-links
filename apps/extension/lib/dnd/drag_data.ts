@@ -2,7 +2,7 @@ import type {
 	CollectionDragData,
 	InboxDropData,
 	LinkDragData,
-} from './dnd_types';
+} from '@/lib/dnd/dnd_types';
 
 export function isCollectionDragData(
 	data: unknown

@@ -3,11 +3,11 @@ import { test } from '@japa/runner';
 import { ConcurrencyLimiter } from '#services/favicons/concurrency_limiter';
 
 function deferred<TValue>() {
-	let resolve!: (value: TValue) => void;
-	const promise = new Promise<TValue>((res) => {
-		resolve = res;
+	let resolvePromise!: (value: TValue) => void;
+	const promise = new Promise<TValue>((resolve) => {
+		resolvePromise = resolve;
 	});
-	return { promise, resolve };
+	return { promise, resolve: resolvePromise };
 }
 
 test.group('ConcurrencyLimiter.run', () => {

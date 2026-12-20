@@ -1,6 +1,6 @@
 import { useDroppable } from '@dnd-kit/core';
 
-import { CollectionSectionBody } from './collection_section_body';
+import { CollectionSectionBody } from '@/components/collections/collection_section_body';
 import type { CollectionWithLinks } from '@/lib/api/types';
 import { collectionSortableId } from '@/lib/dnd/dnd_types';
 

@@ -4,9 +4,9 @@ import type {
 } from '@dnd-kit/core';
 import { useRef, useState } from 'react';
 
-import type { LinkControlsRef } from './link_controls';
-import { LinkControls } from './link_controls';
-import { LinkItemSummary } from './link_item_summary';
+import type { LinkControlsRef } from '~/components/dashboard/links/link_controls';
+import { LinkControls } from '~/components/dashboard/links/link_controls';
+import { LinkItemSummary } from '~/components/dashboard/links/link_item_summary';
 import { cn } from '~/lib/cn';
 import { shouldSuppressClick } from '~/lib/dnd/drag_click_guard';
 import type { DisplayLink } from '~/lib/link';

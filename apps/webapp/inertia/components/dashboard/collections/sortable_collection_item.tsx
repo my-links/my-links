@@ -3,7 +3,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Data } from '@generated/data';
 
-import { CollectionItem } from './collection_item';
+import { CollectionItem } from '~/components/dashboard/collections/collection_item';
 import { useIsMobile } from '~/hooks/use_is_mobile';
 import type { CollectionSection } from '~/lib/dnd/dnd_types';
 import { isLinkDragData } from '~/lib/dnd/drag_data';

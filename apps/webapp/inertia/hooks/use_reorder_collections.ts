@@ -1,7 +1,7 @@
 import type { Data } from '@generated/data';
 
-import { useOptimisticOrder } from './use_optimistic_order';
 import type { Visibility } from '~/components/dashboard/forms/form_collection_content';
+import { useOptimisticOrder } from '~/hooks/use_optimistic_order';
 import { urlFor } from '~/lib/tuyau';
 
 type CollectionWithLinks = Data.Collection.Variants['withLinks'];

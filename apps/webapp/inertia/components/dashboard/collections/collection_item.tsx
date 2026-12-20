@@ -9,8 +9,8 @@ import { usePage } from '@inertiajs/react';
 import { Tooltip } from '@minimalstuff/ui';
 import { useRef, type MouseEvent } from 'react';
 
-import type { CollectionControlsRef } from './collection_controls';
-import { CollectionControls } from './collection_controls';
+import type { CollectionControlsRef } from '~/components/dashboard/collections/collection_controls';
+import { CollectionControls } from '~/components/dashboard/collections/collection_controls';
 import { RAIL_ITEM_CLASS } from '~/consts/sidebar';
 import { useIsMobile } from '~/hooks/use_is_mobile';
 import { useSidebarMode } from '~/hooks/use_sidebar_mode';

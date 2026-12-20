@@ -1,4 +1,4 @@
-import { useOptimisticOrder } from './use_optimistic_order';
+import { useOptimisticOrder } from '~/hooks/use_optimistic_order';
 import type { DisplayLink } from '~/lib/link';
 import { urlFor } from '~/lib/tuyau';
 

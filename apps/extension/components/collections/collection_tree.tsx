@@ -5,11 +5,11 @@ import {
 import { IconButton, Tooltip } from '@minimalstuff/ui';
 import type { ReactNode } from 'react';
 
-import { CollapsibleSection } from './collapsible_section';
-import { CollectionSection } from './collection_section';
-import { CollectionsDndProvider } from './collections_dnd_provider';
-import { FollowedCollectionSection } from './followed_collection_section';
-import { PinnedInboxSection } from './pinned_inbox_section';
+import { CollapsibleSection } from '@/components/collections/collapsible_section';
+import { CollectionSection } from '@/components/collections/collection_section';
+import { CollectionsDndProvider } from '@/components/collections/collections_dnd_provider';
+import { FollowedCollectionSection } from '@/components/collections/followed_collection_section';
+import { PinnedInboxSection } from '@/components/collections/pinned_inbox_section';
 import { useCollectionCollapse } from '@/hooks/use_collection_collapse';
 import { useCollections } from '@/hooks/use_collections';
 import { useFollowedCollections } from '@/hooks/use_followed_collections';

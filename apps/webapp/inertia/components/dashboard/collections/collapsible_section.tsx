@@ -1,8 +1,8 @@
 import type { Data } from '@generated/data';
 import type { ReactNode } from 'react';
 
-import { CollapsibleSectionHeader } from './collapsible_section_header';
-import { SortableCollectionGroup } from './sortable_collection_group';
+import { CollapsibleSectionHeader } from '~/components/dashboard/collections/collapsible_section_header';
+import { SortableCollectionGroup } from '~/components/dashboard/collections/sortable_collection_group';
 import { useSectionMoveDropZone } from '~/hooks/use_section_move_drop_zone';
 import { useSidebarMode } from '~/hooks/use_sidebar_mode';
 import { cn } from '~/lib/cn';

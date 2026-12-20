@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react';
 import {
 	CollectionFormFields,
 	type CollectionFormValues,
-} from './collection_form_fields';
+} from '@/components/collections/collection_form_fields';
 import { useUpdateCollection } from '@/hooks/use_update_collection';
 import type { CollectionWithLinks } from '@/lib/api/types';
 import { trimToNullableText } from '@/lib/strings';

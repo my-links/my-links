@@ -1,13 +1,16 @@
 import type { Announcements } from '@dnd-kit/core';
 import { t } from '@lingui/core/macro';
 
-import { COLLECTION_SECTION, type CollectionSection } from './dnd_types';
+import {
+	COLLECTION_SECTION,
+	type CollectionSection,
+} from '~/lib/dnd/dnd_types';
 import {
 	isCollectionDragData,
 	isLinkDropTargetData,
 	isLinkDragData,
 	isSectionDropData,
-} from './drag_data';
+} from '~/lib/dnd/drag_data';
 
 function sectionLabel(section: CollectionSection): string {
 	switch (section) {

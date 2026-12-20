@@ -1,7 +1,7 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
-import { LinkItem } from './link_item';
+import { LinkItem } from '~/components/dashboard/links/link_item';
 import { cn } from '~/lib/cn';
 import type { DisplayLink } from '~/lib/link';
 import {

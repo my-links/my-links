@@ -4,7 +4,7 @@ import 'virtual:uno.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
-import App from './App.tsx';
+import App from '@/entrypoints/options/App.tsx';
 import { RootElementNotFoundError } from '@/lib/mount_app';
 
 const rootElement = document.getElementById('root');

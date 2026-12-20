@@ -2,9 +2,9 @@ import type { Data } from '@generated/data';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
-import { CollapsibleSection } from './collapsible_section';
-import { CollectionFavoriteItem } from './collection_favorite_item';
-import { CollectionInboxItem } from './collection_inbox_item';
+import { CollapsibleSection } from '~/components/dashboard/collections/collapsible_section';
+import { CollectionFavoriteItem } from '~/components/dashboard/collections/collection_favorite_item';
+import { CollectionInboxItem } from '~/components/dashboard/collections/collection_inbox_item';
 import { useDashboardDndCollections } from '~/hooks/use_dashboard_dnd_collections';
 import { useDashboardProps } from '~/hooks/use_dashboard_props';
 import { useSidebarMode } from '~/hooks/use_sidebar_mode';

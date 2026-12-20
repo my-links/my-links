@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-import { SearchBar } from './search_bar';
-import { SearchResults } from './search_results';
 import { CollectionTree } from '@/components/collections/collection_tree';
+import { SearchBar } from '@/components/search/search_bar';
+import { SearchResults } from '@/components/search/search_results';
 import { useSearchFocus } from '@/hooks/use_search_focus';
 
 export function SearchPanel() {

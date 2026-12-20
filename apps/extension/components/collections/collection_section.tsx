@@ -1,7 +1,7 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
-import { CollectionSectionBody } from './collection_section_body';
+import { CollectionSectionBody } from '@/components/collections/collection_section_body';
 import type { CollectionWithLinks } from '@/lib/api/types';
 import {
 	collectionSortableId,

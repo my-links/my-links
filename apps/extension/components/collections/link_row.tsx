@@ -4,7 +4,7 @@ import { ContextMenu, MenuItem, Modal, ConfirmModal } from '@minimalstuff/ui';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { toast } from 'sonner';
 
-import { LinkFavicon } from './link_favicon';
+import { LinkFavicon } from '@/components/collections/link_favicon';
 import { KebabMenu } from '@/components/common/kebab_menu';
 import { KebabMenuItem } from '@/components/common/kebab_menu_item';
 import { EditLinkModal } from '@/components/links/edit_link_modal';

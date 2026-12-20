@@ -4,7 +4,7 @@ import {
 	verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 
-import { SortableLinkItem } from './sortable_link_item';
+import { SortableLinkItem } from '~/components/dashboard/links/sortable_link_item';
 import { cn } from '~/lib/cn';
 import type { DisplayLink } from '~/lib/link';
 import {

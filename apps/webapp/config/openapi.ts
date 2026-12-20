@@ -1,8 +1,8 @@
 import { defineConfig } from '@outloud/adonis-openapi';
 import type { Handler } from '@outloud/adonis-openapi-generator';
 
+import packageJson from '#package.json' with { type: 'json' };
 import env from '#start/env';
-import packageJson from '../package.json' with { type: 'json' };
 
 /**
  * `BaseTransformer.transform(...)` returns a `Collection<Transformer, MaxDepth,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { matchLinks, type FuzzyLink } from './fuzzy_links';
+import { matchLinks, type FuzzyLink } from '@/lib/search/fuzzy_links';
 
 function buildLink(overrides: Partial<FuzzyLink> = {}): FuzzyLink {
 	return {

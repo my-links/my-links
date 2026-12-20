@@ -1,7 +1,10 @@
 import { Button } from '@minimalstuff/ui';
 import { useState, type FormEvent } from 'react';
 
-import { LinkFormFields, type LinkFormValues } from './link_form_fields';
+import {
+	LinkFormFields,
+	type LinkFormValues,
+} from '@/components/links/link_form_fields';
 import { useCreateLink } from '@/hooks/use_create_link';
 import type { CollectionWithLinks } from '@/lib/api/types';
 import { trimToNullableText } from '@/lib/strings';

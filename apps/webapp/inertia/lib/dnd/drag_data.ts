@@ -3,7 +3,7 @@ import type {
 	InboxDropData,
 	LinkDragData,
 	SectionDropData,
-} from './dnd_types';
+} from '~/lib/dnd/dnd_types';
 
 export function isCollectionDragData(
 	data: unknown

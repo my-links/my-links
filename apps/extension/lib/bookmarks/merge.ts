@@ -489,15 +489,14 @@ function dropLinkNodes(
 	const pinNodes = pin ? [pin] : [];
 
 	return {
-		operations: [...mappedNodes, ...pinNodes].map(
-			(mapped): BookmarkOperation =>
-				mapped.node
-					? {
-							kind: 'remove-bookmark',
-							nodeId: mapped.nodeId,
-							linkKey: mapped.linkKey,
-						}
-					: { kind: 'forget-bookmark', linkKey: mapped.linkKey }
+		operations: [...mappedNodes, ...pinNodes].map((mapped): BookmarkOperation =>
+			mapped.node
+				? {
+						kind: 'remove-bookmark',
+						nodeId: mapped.nodeId,
+						linkKey: mapped.linkKey,
+					}
+				: { kind: 'forget-bookmark', linkKey: mapped.linkKey }
 		),
 		serverChanges: [],
 		snapshot: {},

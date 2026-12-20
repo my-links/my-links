@@ -5,7 +5,7 @@ import {
 	isCollectionDragData,
 	isInboxDropData,
 	isLinkDragData,
-} from './drag_data';
+} from '@/lib/dnd/drag_data';
 
 /**
  * Restricts collision candidates by what's actually being dragged: a

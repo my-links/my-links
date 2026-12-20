@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 
-import { LinkFavicon } from './link_favicon';
+import { LinkFavicon } from '@/components/collections/link_favicon';
 import { useInstanceUrl } from '@/hooks/use_instance_url';
 import { isMiddleClick, reportLinkVisit } from '@/lib/api/report_link_visit';
 import type { FollowedLinkResource } from '@/lib/api/types';

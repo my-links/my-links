@@ -2,7 +2,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import clsx from 'clsx';
 
-import { FollowedLinkRow } from './followed_link_row';
+import { FollowedLinkRow } from '@/components/collections/followed_link_row';
 import type { FollowedCollectionWithLinks } from '@/lib/api/types';
 import { COLLECTION_SECTION, collectionSortableId } from '@/lib/dnd/dnd_types';
 import { shouldSuppressClick } from '@/lib/dnd/drag_click_guard';

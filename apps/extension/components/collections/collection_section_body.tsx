@@ -16,8 +16,8 @@ import {
 } from '@minimalstuff/ui';
 import clsx from 'clsx';
 
-import { EditCollectionModal } from './edit_collection_modal';
-import { LinkRow } from './link_row';
+import { EditCollectionModal } from '@/components/collections/edit_collection_modal';
+import { LinkRow } from '@/components/collections/link_row';
 import { KebabMenu } from '@/components/common/kebab_menu';
 import { KebabMenuItem } from '@/components/common/kebab_menu_item';
 import { CreateLinkModal } from '@/components/links/create_link_modal';

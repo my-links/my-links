@@ -4,7 +4,7 @@ import {
 } from '@dnd-kit/sortable';
 import type { Data } from '@generated/data';
 
-import { SortableCollectionItem } from './sortable_collection_item';
+import { SortableCollectionItem } from '~/components/dashboard/collections/sortable_collection_item';
 import type { CollectionSection } from '~/lib/dnd/dnd_types';
 
 type CollectionWithLinks = Data.Collection.Variants['withLinks'];

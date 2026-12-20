@@ -1,13 +1,16 @@
 import type { CollisionDetection } from '@dnd-kit/core';
 import { closestCenter, pointerWithin } from '@dnd-kit/core';
 
-import { COLLECTION_SECTION, type CollectionSection } from './dnd_types';
+import {
+	COLLECTION_SECTION,
+	type CollectionSection,
+} from '~/lib/dnd/dnd_types';
 import {
 	isCollectionDragData,
 	isInboxDropData,
 	isLinkDragData,
 	isSectionDropData,
-} from './drag_data';
+} from '~/lib/dnd/drag_data';
 
 function hoveredOwnedSection(
 	args: Parameters<CollisionDetection>[0]

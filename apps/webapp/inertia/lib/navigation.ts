@@ -75,6 +75,6 @@ export function restartCssAnimation(
 ): void {
 	element.classList.remove(className);
 	// Force reflow to ensure animation restarts when re-adding the class
-	void element.offsetWidth;
+	element.getBoundingClientRect();
 	element.classList.add(className);
 }

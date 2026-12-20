@@ -11,7 +11,7 @@ import { arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
-import { CollectionsDragOverlay } from './collections_drag_overlay';
+import { CollectionsDragOverlay } from '@/components/collections/collections_drag_overlay';
 import { useAddLinkToCollection } from '@/hooks/use_add_link_to_collection';
 import { useCollections } from '@/hooks/use_collections';
 import { useFollowedCollections } from '@/hooks/use_followed_collections';

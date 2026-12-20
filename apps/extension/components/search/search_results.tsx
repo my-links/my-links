@@ -1,4 +1,4 @@
-import { SearchLinkResult } from './search_link_result';
+import { SearchLinkResult } from '@/components/search/search_link_result';
 import { useResultNavigation } from '@/hooks/use_result_navigation';
 import { useSearch } from '@/hooks/use_search';
 
