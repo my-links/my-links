@@ -645,7 +645,7 @@ msgstr "Device"
 msgid "Disk space"
 msgstr "Disk space"
 
-#: inertia/components/common/announcement_banner.tsx:43
+#: inertia/components/common/announcement_banner.tsx:42
 msgid "Dismiss"
 msgstr "Dismiss"
 
@@ -792,8 +792,9 @@ msgid "Favicons are stored without any link to you and are removed once no link 
 msgstr "Favicons are stored without any link to you and are removed once no link uses that website any more. Your browser loads them through this instance only. Links to other websites do not send a referrer."
 
 #: inertia/components/dashboard/collections/collection_favorite_item.tsx:48
-#: inertia/components/dashboard/collections/collection_favorite_item.tsx:59
-#: inertia/components/dashboard/collections/collection_favorite_item.tsx:67
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:49
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:60
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:68
 #: inertia/components/dashboard/forms/form_link_content.tsx:114
 msgid "Favorite"
 msgstr "Favorite"
@@ -1003,10 +1004,6 @@ msgstr "Last updated: {date}"
 msgid "Last used at"
 msgstr "Last used at"
 
-#: inertia/components/common/filter_list.tsx:41
-msgid "Layout"
-msgstr "Layout"
-
 #: inertia/components/common/navigation/account_menu_theme_group.tsx:13
 msgid "Light"
 msgstr "Light"
@@ -1209,7 +1206,7 @@ msgstr "New password"
 msgid "New token created"
 msgstr "New token created"
 
-#: inertia/components/common/announcement_banner.tsx:46
+#: inertia/components/common/announcement_banner.tsx:45
 msgid "New version {majorVersion} is here."
 msgstr "New version {majorVersion} is here."
 
@@ -1497,7 +1494,7 @@ msgid "Save name"
 msgstr "Save name"
 
 #: inertia/components/dashboard/headers/quick_actions_content.tsx:41
-#: inertia/components/dashboard/sidebar/sidebar_header.tsx:44
+#: inertia/components/dashboard/sidebar/sidebar_header.tsx:48
 #: inertia/components/tour/dashboard_tour.tsx:22
 #: inertia/hooks/use_dashboard_modals.tsx:73
 msgid "Search"
@@ -1512,7 +1509,7 @@ msgstr "Search collections"
 msgid "Section options"
 msgstr "Section options"
 
-#: inertia/components/common/announcement_banner.tsx:53
+#: inertia/components/common/announcement_banner.tsx:52
 msgid "See what's new"
 msgstr "See what's new"
 

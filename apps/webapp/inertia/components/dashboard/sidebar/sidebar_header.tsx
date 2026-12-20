@@ -4,6 +4,9 @@ import { Kbd, SidebarButton, SidebarToggle } from '@minimalstuff/ui';
 
 import { useSidebarMode } from '~/hooks/use_sidebar_mode';
 
+const SEARCH_FIELD_CLASS =
+	'border border-gray-300/50 dark:border-gray-600/50 bg-transparent px-4 text-gray-500 dark:text-gray-400';
+
 type SidebarHeaderProps = {
 	onOpenSearch: () => void;
 };
@@ -39,6 +42,7 @@ export function SidebarHeader({ onOpenSearch }: Readonly<SidebarHeaderProps>) {
 				icon="i-ion-search"
 				onClick={onOpenSearch}
 				data-tour="header-search"
+				className={isRail ? undefined : SEARCH_FIELD_CLASS}
 				end={isRail ? undefined : <Kbd>Ctrl+K</Kbd>}
 			>
 				{t`Search`}

@@ -59,6 +59,7 @@ function DashboardBody() {
 				<div className="flex h-full w-full">
 					<Sidebar
 						label={t`Collections`}
+						headerClassName="px-2 pt-4 pb-2"
 						as="aside"
 						collapsed="rail"
 						width={sidebarWidth}

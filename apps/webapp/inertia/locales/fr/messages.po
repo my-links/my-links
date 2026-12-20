@@ -645,7 +645,7 @@ msgstr "Appareil"
 msgid "Disk space"
 msgstr "Espace disque"
 
-#: inertia/components/common/announcement_banner.tsx:43
+#: inertia/components/common/announcement_banner.tsx:42
 msgid "Dismiss"
 msgstr "Fermer"
 
@@ -792,8 +792,9 @@ msgid "Favicons are stored without any link to you and are removed once no link 
 msgstr "Les favicons sont stockés sans aucun lien avec vous et supprimés dès qu'aucun lien n'utilise plus ce site. Votre navigateur les charge uniquement via cette instance. Les liens vers d'autres sites n'envoient pas de référent."
 
 #: inertia/components/dashboard/collections/collection_favorite_item.tsx:48
-#: inertia/components/dashboard/collections/collection_favorite_item.tsx:59
-#: inertia/components/dashboard/collections/collection_favorite_item.tsx:67
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:49
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:60
+#: inertia/components/dashboard/collections/collection_favorite_item.tsx:68
 #: inertia/components/dashboard/forms/form_link_content.tsx:114
 msgid "Favorite"
 msgstr "Favoris"
@@ -1003,10 +1004,6 @@ msgstr "Dernière mise à jour : {date}"
 msgid "Last used at"
 msgstr "Dernière utilisation"
 
-#: inertia/components/common/filter_list.tsx:41
-msgid "Layout"
-msgstr "Disposition"
-
 #: inertia/components/common/navigation/account_menu_theme_group.tsx:13
 msgid "Light"
 msgstr "Clair"
@@ -1209,7 +1206,7 @@ msgstr "Nouveau mot de passe"
 msgid "New token created"
 msgstr "Nouveau jeton créé"
 
-#: inertia/components/common/announcement_banner.tsx:46
+#: inertia/components/common/announcement_banner.tsx:45
 msgid "New version {majorVersion} is here."
 msgstr "La version {majorVersion} est arrivée."
 
@@ -1497,7 +1494,7 @@ msgid "Save name"
 msgstr "Enregistrer le nom"
 
 #: inertia/components/dashboard/headers/quick_actions_content.tsx:41
-#: inertia/components/dashboard/sidebar/sidebar_header.tsx:44
+#: inertia/components/dashboard/sidebar/sidebar_header.tsx:48
 #: inertia/components/tour/dashboard_tour.tsx:22
 #: inertia/hooks/use_dashboard_modals.tsx:73
 msgid "Search"
@@ -1512,7 +1509,7 @@ msgstr "Rechercher des collections"
 msgid "Section options"
 msgstr "Options de la section"
 
-#: inertia/components/common/announcement_banner.tsx:53
+#: inertia/components/common/announcement_banner.tsx:52
 msgid "See what's new"
 msgstr "Voir les nouveautés"
 
