@@ -306,8 +306,8 @@ importers:
         specifier: ^1.0.19
         version: 1.0.19
       '@minimalstuff/ui':
-        specifier: ^6.1.0
-        version: 6.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^6.2.1
+        version: 6.2.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@tanstack/react-query':
         specifier: ^5.108.9
         version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
@@ -433,8 +433,8 @@ importers:
         specifier: ^6.13.0
         version: 6.13.0(@babel/core@7.29.7(supports-color@10.2.2))(react@19.3.1)
       '@minimalstuff/ui':
-        specifier: ^6.1.0
-        version: 6.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^6.2.1
+        version: 6.2.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.3
         version: 1.32.3(supports-color@10.2.2)(zod@4.6.7)
@@ -2213,8 +2213,8 @@ packages:
       oxlint-tsgolint:
         optional: true
 
-  '@minimalstuff/ui@6.1.0':
-    resolution: {integrity: sha512-pzo/H5Shcd1bx07vRtIlD8xVV1D4wtG+CnecDsXSsfOeZy7AUJSCqE4h1Nj6hPpcJ9H4SzIGfW9xq2gobZHRcA==}
+  '@minimalstuff/ui@6.2.1':
+    resolution: {integrity: sha512-6SFF+Vt6Z+nC/8Nzmpr+V0IOSBmCleOz8KRS0cmGWlb03FXuJwSg8R7PTq1cR0qUbM51zemE+N3S2a1AFHSFRA==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -8660,7 +8660,7 @@ snapshots:
       oxlint: 1.98.0(oxlint-tsgolint@7.1.2000)
       oxlint-tsgolint: 7.1.2000
 
-  '@minimalstuff/ui@6.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+  '@minimalstuff/ui@6.2.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
