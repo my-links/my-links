@@ -60,6 +60,7 @@ function DashboardBody() {
 					<Sidebar
 						label={t`Collections`}
 						className="!bg-transparent"
+						overlayClassName="[&_[data-ms-slot=sidebar-overlay-header]]:hidden"
 						headerClassName="!px-2 pt-4 pb-0"
 						contentClassName="!px-2"
 						footerClassName="!mx-2"
