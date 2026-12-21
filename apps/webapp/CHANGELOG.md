@@ -1,5 +1,26 @@
 # Changelog
 
+## [5.7.0](https://github.com/my-links/my-links/compare/webapp-v5.6.1...webapp-v5.7.0) (2026-12-21)
+
+### Features
+
+* **webapp:** add a mobile app bar and open the quick actions in a bottom sheet ([5495584](https://github.com/my-links/my-links/commit/54955844b9ee099bf299b46cb209a2e3e351f7e2))
+* **webapp:** move the favorite toggle and the collection icon beside the name, stack visibility on mobile ([44c57fc](https://github.com/my-links/my-links/commit/44c57fcb37aeaec22b3a6fa071baffbc353c3fe7))
+* **webapp:** reduce the padding around the dashboard ([37e0af0](https://github.com/my-links/my-links/commit/37e0af047c7f7561858ac9de17d9a63cdce824fe))
+* **webapp:** try the full-size modal on the edit link dialog ([1b1c91e](https://github.com/my-links/my-links/commit/1b1c91ef01b13b4751bcc6c30289692ad844616e))
+
+### Bug Fixes
+
+* **webapp:** drop the doubled side padding, make the sidebar transparent and give the search field vertical padding ([80c5704](https://github.com/my-links/my-links/commit/80c57042c65b7739e37a2d339c951d0682333133))
+* **webapp:** keep a single header in the mobile navigation drawer ([b049953](https://github.com/my-links/my-links/commit/b049953408ae2c0cda4c7bd9194c7458d09c3a7b))
+* **webapp:** name the collapsed sidebar rows and drop the live region of the banner ([494c4e6](https://github.com/my-links/my-links/commit/494c4e6d989d0143c5e1d65286266afc1dc22f7b))
+* **webapp:** restore the sidebar header spacing and search field, switch the layout picker to a menu ([a2c3135](https://github.com/my-links/my-links/commit/a2c3135d6ab76a41048096fd993df09cf23f7c1c))
+* **webapp:** widen the sidebar side padding and tighten the gap under the search field ([6fd1738](https://github.com/my-links/my-links/commit/6fd17384108cbc8b49889f5f3a33c8fa87df6491))
+
+### Reverts
+
+* drop the full-size modal on the edit link dialog ([e708646](https://github.com/my-links/my-links/commit/e7086465f4df7584c20a2079b4b27ca694730fe1))
+
 ## [5.6.1](https://github.com/my-links/my-links/compare/webapp-v5.6.0...webapp-v5.6.1) (2026-10-28)
 
 ### Bug Fixes
