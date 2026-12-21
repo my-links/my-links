@@ -88,7 +88,7 @@ function DashboardBody() {
 						/>
 
 						<div
-							className="flex-1 overflow-y-auto md:p-4 md:pr-1 scrollbar-gutter-stable"
+							className="flex-1 overflow-y-auto p-2 md:pr-1 scrollbar-gutter-stable"
 							scroll-region=""
 						>
 							<DashboardContent />
@@ -113,4 +113,6 @@ export default function Dashboard() {
 	);
 }
 
-Dashboard.layout = (page: React.ReactNode) => <AppLayout>{page}</AppLayout>;
+Dashboard.layout = (page: React.ReactNode) => (
+	<AppLayout isFlush>{page}</AppLayout>
+);
