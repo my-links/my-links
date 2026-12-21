@@ -1,8 +1,9 @@
 /* eslint-disable prettier/prettier */
 /// <reference path="../manifest.d.ts" />
 
-import type { ExtractBody, ExtractErrorResponse, ExtractQuery, ExtractQueryForGet, ExtractResponse } from '@tuyau/core/types'
+import type { ExtractBody, ExtractErrorResponse, ExtractQuery, ExtractQueryForGet, ExtractRawResponse, ExtractResponse, Method, PathWithRegistry, PatternsByMethod, RouteWithRegistry } from '@tuyau/core/types'
 import type { InferInput, SimpleError } from '@vinejs/vine/types'
+import type { routes } from './index.ts'
 
 export type ParamValue = string | number | bigint | boolean
 
@@ -17,6 +18,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/show_home_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/show_home_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/show_home_controller').default['render']>>>
     }
   }
   'terms': {
@@ -29,6 +31,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'privacy': {
@@ -41,6 +44,7 @@ export interface Registry {
       query: {}
       response: unknown
       errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
     }
   }
   'shared': {
@@ -53,6 +57,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/shared_collections/shared_collection').getSharedCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/shared_collections/show_shared_collection_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/shared_collections/show_shared_collection_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/shared_collections/show_shared_collection_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.dashboard': {
@@ -65,6 +70,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/show_admin_dashboard_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/show_admin_dashboard_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/show_admin_dashboard_controller').default['render']>>>
     }
   }
   'admin.status': {
@@ -77,6 +83,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/show_system_status_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/show_system_status_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/show_system_status_controller').default['render']>>>
     }
   }
   'admin.favicons': {
@@ -89,6 +96,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/show_favicon_stats_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/show_favicon_stats_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/show_favicon_stats_controller').default['render']>>>
     }
   }
   'admin.favicons.purge-orphans': {
@@ -101,6 +109,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/purge_favicon_orphans_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/purge_favicon_orphans_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purge_favicon_orphans_controller').default['execute']>>>
     }
   }
   'admin.favicons.flush': {
@@ -113,6 +122,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/flush_favicon_cache_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/flush_favicon_cache_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/flush_favicon_cache_controller').default['execute']>>>
     }
   }
   'admin.favicons.reresolve-failures': {
@@ -125,6 +135,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/reresolve_favicon_failures_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/reresolve_favicon_failures_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/reresolve_favicon_failures_controller').default['execute']>>>
     }
   }
   'admin.favicons.reresolve-all': {
@@ -137,6 +148,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/reresolve_all_favicons_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/reresolve_all_favicons_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/reresolve_all_favicons_controller').default['execute']>>>
     }
   }
   'admin.auth-events': {
@@ -149,6 +161,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin/journal_page_validator').journalPageValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/show_auth_journal_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/show_auth_journal_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/show_auth_journal_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.activity-events': {
@@ -161,6 +174,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/admin/journal_page_validator').journalPageValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/show_activity_journal_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/show_activity_journal_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/show_activity_journal_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.users.bulk-delete': {
@@ -173,6 +187,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin/bulk_delete_users_validator').bulkDeleteUsersValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/bulk_delete_users_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/bulk_delete_users_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/bulk_delete_users_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.users.send-password-reset': {
@@ -185,6 +200,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/send_account_password_reset_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/send_account_password_reset_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/send_account_password_reset_controller').default['execute']>>>
     }
   }
   'admin.users.revoke-access': {
@@ -197,6 +213,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/revoke_account_access_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/revoke_account_access_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/revoke_account_access_controller').default['execute']>>>
     }
   }
   'admin.users.verify-email': {
@@ -209,6 +226,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/verify_account_email_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/verify_account_email_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/verify_account_email_controller').default['execute']>>>
     }
   }
   'admin.users.set-role': {
@@ -221,6 +239,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/admin/account_role_validator').accountRoleValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/set_account_role_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/set_account_role_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/set_account_role_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.users.restore': {
@@ -233,6 +252,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/restore_account_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/restore_account_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/restore_account_controller').default['execute']>>>
     }
   }
   'collection.create': {
@@ -245,6 +265,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/create_collection_validator').createCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/create_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/create_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/create_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.favorites': {
@@ -257,6 +278,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/favorites/show_favorites_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/favorites/show_favorites_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/favorites/show_favorites_controller').default['render']>>>
     }
   }
   'collection.inbox': {
@@ -269,6 +291,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/show_inbox_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/show_inbox_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/show_inbox_controller').default['render']>>>
     }
   }
   'collection.reorder-owned': {
@@ -281,6 +304,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/reorder_collections_validator').reorderCollectionsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/reorder_owned_collections_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/reorder_owned_collections_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/reorder_owned_collections_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.reorder-followed': {
@@ -293,6 +317,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/reorder_followed_collections_validator').reorderFollowedCollectionsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/reorder_followed_collections_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/reorder_followed_collections_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/reorder_followed_collections_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.reorder-links': {
@@ -305,6 +330,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/reorder_collection_links_validator').reorderCollectionLinksValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/reorder_collection_links_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/reorder_collection_links_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/reorder_collection_links_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.move-section': {
@@ -317,6 +343,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/move_owned_collection_validator').moveOwnedCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/move_owned_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/move_owned_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/move_owned_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.show': {
@@ -329,6 +356,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/collections/collection_id_validator').collectionIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/show_collection_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/show_collection_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/show_collection_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.edit': {
@@ -341,6 +369,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/update_collection_validator').updateCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/update_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/update_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/update_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.delete': {
@@ -353,6 +382,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/delete_collection_validator').deleteCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/delete_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/delete_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/delete_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.follow': {
@@ -365,6 +395,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/collection_id_validator').collectionIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/follow_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/follow_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/follow_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'collection.unfollow': {
@@ -377,6 +408,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/collection_id_validator').collectionIdValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/collections/unfollow_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collections/unfollow_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collections/unfollow_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'extension.authorize': {
@@ -389,6 +421,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/extension/authorize_extension_validator').authorizeExtensionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/extension/authorize_extension_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/extension/authorize_extension_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/extension/authorize_extension_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'extension.authorize.submit': {
@@ -401,6 +434,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/extension/authorize_extension_validator').authorizeExtensionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/extension/authorize_extension_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/extension/authorize_extension_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/extension/authorize_extension_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'user.api-tokens.store': {
@@ -413,6 +447,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/user/token/create_api_token').createApiTokenValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user/create_api_token_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user/create_api_token_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user/create_api_token_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'user.api-tokens.destroy': {
@@ -425,6 +460,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/user/token/delete_api_token').deleteApiTokenValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user/delete_api_token_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user/delete_api_token_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user/delete_api_token_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'user.sessions.destroy': {
@@ -437,6 +473,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/user/session/delete_session').deleteSessionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user/delete_session_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user/delete_session_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user/delete_session_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.login': {
@@ -449,6 +486,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/login_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/login_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/login_controller').default['render']>>>
     }
   }
   'auth.login.submit': {
@@ -461,6 +499,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/login_validator').loginValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/login_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/login_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/login_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.register': {
@@ -473,6 +512,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/register_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/register_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/register_controller').default['render']>>>
     }
   }
   'auth.register.submit': {
@@ -485,6 +525,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/register_validator').registerValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/register_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/register_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/register_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.password.forgot': {
@@ -497,6 +538,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/request_password_reset_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/request_password_reset_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/request_password_reset_controller').default['render']>>>
     }
   }
   'auth.password.forgot.submit': {
@@ -509,6 +551,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/email_address_validator').emailAddressValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/request_password_reset_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/request_password_reset_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/request_password_reset_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.verification.resend': {
@@ -521,6 +564,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/email_address_validator').emailAddressValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/resend_verification_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/resend_verification_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/resend_verification_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.verify-email': {
@@ -533,6 +577,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/auth/one_time_token_validator').oneTimeTokenValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/verify_email_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/verify_email_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/verify_email_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.password.reset': {
@@ -545,6 +590,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/auth/one_time_token_validator').oneTimeTokenValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/reset_password_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/reset_password_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/reset_password_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.password.reset.submit': {
@@ -557,6 +603,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/one_time_token_validator').oneTimeTokenValidator)>|InferInput<(typeof import('#validators/auth/new_password_validator').newPasswordValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/reset_password_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/reset_password_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/reset_password_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.email.change.confirm': {
@@ -569,6 +616,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/auth/one_time_token_validator').oneTimeTokenValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/confirm_email_change_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/confirm_email_change_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/confirm_email_change_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.email.change.cancel': {
@@ -581,6 +629,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/auth/one_time_token_validator').oneTimeTokenValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/cancel_email_change_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/cancel_email_change_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/cancel_email_change_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.reactivate': {
@@ -593,6 +642,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/reactivate_account_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/reactivate_account_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/reactivate_account_controller').default['render']>>>
     }
   }
   'auth.reactivate.submit': {
@@ -605,6 +655,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/reactivate_account_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/reactivate_account_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/reactivate_account_controller').default['execute']>>>
     }
   }
   'auth.reactivate.decline': {
@@ -617,6 +668,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/decline_account_reactivation_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/decline_account_reactivation_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/decline_account_reactivation_controller').default['execute']>>>
     }
   }
   'auth': {
@@ -629,6 +681,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/start_google_auth_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/start_google_auth_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/start_google_auth_controller').default['execute']>>>
     }
   }
   'auth.callback': {
@@ -641,6 +694,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/handle_oauth_callback_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/handle_oauth_callback_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/handle_oauth_callback_controller').default['execute']>>>
     }
   }
   'auth.logout': {
@@ -653,6 +707,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/logout_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/logout_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/logout_controller').default['execute']>>>
     }
   }
   'auth.sudo': {
@@ -665,6 +720,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_controller').default['render']>>>
     }
   }
   'auth.sudo.submit': {
@@ -677,6 +733,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/sudo_confirmation_validator').sudoConfirmationValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.sudo.google': {
@@ -689,6 +746,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_with_google_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_with_google_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/confirm_sudo_mode_with_google_controller').default['execute']>>>
     }
   }
   'auth.password.set': {
@@ -701,6 +759,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/new_password_validator').newPasswordValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/set_password_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/set_password_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/set_password_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.password.change': {
@@ -713,6 +772,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/new_password_validator').newPasswordValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/change_password_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/change_password_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/change_password_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.email.change': {
@@ -725,6 +785,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/request_email_change_validator').requestEmailChangeValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/request_email_change_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/request_email_change_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/request_email_change_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'auth.provider.google.link': {
@@ -737,6 +798,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/link_provider_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/link_provider_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/link_provider_controller').default['execute']>>>
     }
   }
   'auth.provider.unlink': {
@@ -749,6 +811,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/auth/auth_provider_validator').authProviderValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth/unlink_provider_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth/unlink_provider_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth/unlink_provider_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-collections.index': {
@@ -761,6 +824,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/collections/show_collections_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/collections/show_collections_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/collections/show_collections_controller').default['render']>>>
     }
   }
   'api-collections.create': {
@@ -773,6 +837,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/create_collection_validator').createCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/collections/create_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/collections/create_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/collections/create_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-collections.update': {
@@ -785,6 +850,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/update_collection_validator').updateCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/collections/update_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/collections/update_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/collections/update_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-collections.delete': {
@@ -797,6 +863,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/delete_collection_validator').deleteCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/collections/delete_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/collections/delete_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/collections/delete_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-collections.reorder-owned': {
@@ -809,6 +876,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/reorder_collections_validator').reorderCollectionsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_owned_collections_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_owned_collections_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_owned_collections_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-collections.reorder-followed': {
@@ -821,6 +889,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/reorder_followed_collections_validator').reorderFollowedCollectionsValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_followed_collections_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_followed_collections_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_followed_collections_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-collections.reorder-links': {
@@ -833,6 +902,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/collections/reorder_collection_links_validator').reorderCollectionLinksValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_collection_links_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_collection_links_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/collections/reorder_collection_links_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-favorites.index': {
@@ -845,6 +915,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/links/show_favorite_links_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/links/show_favorite_links_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/links/show_favorite_links_controller').default['render']>>>
     }
   }
   'api-health.index': {
@@ -857,6 +928,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/health/show_health_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/health/show_health_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/health/show_health_controller').default['render']>>>
     }
   }
   'api-links.create': {
@@ -869,6 +941,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/create_link_api_validator').createLinkApiValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/links/create_link_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/links/create_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/links/create_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-links.update': {
@@ -881,6 +954,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/update_link_validator').updateLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/links/update_link_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/links/update_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/links/update_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-links.delete': {
@@ -893,6 +967,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/delete_link_validator').deleteLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/links/delete_link_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/links/delete_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/links/delete_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-links.move-to-collection': {
@@ -905,6 +980,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/move_link_validator').moveLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/links/move_link_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/links/move_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/links/move_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-links.add-to-collection': {
@@ -917,6 +993,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/add_link_to_collection_validator').addLinkToCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/links/add_link_to_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/links/add_link_to_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/links/add_link_to_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-links.record-visit': {
@@ -929,6 +1006,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/visit_link_validator').visitLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/links/record_link_visit_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/links/record_link_visit_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/links/record_link_visit_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-mcp.handle': {
@@ -941,6 +1019,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
     }
   }
   'api-mcp.stream': {
@@ -953,6 +1032,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
     }
   }
   'api-mcp.close': {
@@ -965,6 +1045,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/mcp/handle_mcp_request_controller').default['execute']>>>
     }
   }
   'api-sync.delta': {
@@ -977,6 +1058,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/sync/sync_delta_validator').syncDeltaValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/sync/show_sync_delta_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/sync/show_sync_delta_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/sync/show_sync_delta_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'api-tokens.index': {
@@ -989,6 +1071,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/tokens/check_api_token_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/tokens/check_api_token_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/tokens/check_api_token_controller').default['render']>>>
     }
   }
   'api-tokens.revoke-current': {
@@ -1001,6 +1084,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/api/tokens/revoke_current_api_token_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/api/tokens/revoke_current_api_token_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/api/tokens/revoke_current_api_token_controller').default['execute']>>>
     }
   }
   'link.record-visit': {
@@ -1013,6 +1097,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/visit_link_validator').visitLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/record_link_visit_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/record_link_visit_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/record_link_visit_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'link.index': {
@@ -1025,6 +1110,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/show_links_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/show_links_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/show_links_controller').default['render']>>>
     }
   }
   'link.create': {
@@ -1037,6 +1123,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/create_link_validator').createLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/create_link_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/create_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/create_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'link.edit': {
@@ -1049,6 +1136,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/update_link_validator').updateLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/update_link_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/update_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/update_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'link.toggle-favorite': {
@@ -1061,6 +1149,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/update_favorite_link_validator').updateLinkFavoriteStatusValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/toggle_link_favorite_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/toggle_link_favorite_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/toggle_link_favorite_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'link.refresh-favicon': {
@@ -1073,6 +1162,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/refresh_link_favicon_validator').refreshLinkFaviconValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/refresh_link_favicon_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/refresh_link_favicon_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/refresh_link_favicon_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'link.move-to-collection': {
@@ -1085,6 +1175,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/move_link_validator').moveLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/move_link_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/move_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/move_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'link.add-to-collection': {
@@ -1097,6 +1188,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/add_link_to_collection_validator').addLinkToCollectionValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/add_link_to_collection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/add_link_to_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/add_link_to_collection_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'link.delete': {
@@ -1109,6 +1201,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/links/delete_link_validator').deleteLinkValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/links/delete_link_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/links/delete_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/links/delete_link_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'favicon': {
@@ -1121,6 +1214,7 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/favicons/render_favicon_validator').renderFaviconValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/favicons/show_favicon_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/favicons/show_favicon_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/favicons/show_favicon_controller').default['render']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'user.settings': {
@@ -1133,6 +1227,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user_settings/show_user_settings_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user_settings/show_user_settings_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user_settings/show_user_settings_controller').default['render']>>>
     }
   }
   'user.settings.export': {
@@ -1145,6 +1240,7 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user_settings/export_user_data_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user_settings/export_user_data_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user_settings/export_user_data_controller').default['execute']>>>
     }
   }
   'user.settings.import': {
@@ -1157,6 +1253,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/user_settings/import_file_validator').importFileValidator)>|InferInput<(typeof import('#validators/user_settings/import_data_validator').importDataValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user_settings/import_user_data_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user_settings/import_user_data_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user_settings/import_user_data_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'user.settings.rename': {
@@ -1169,6 +1266,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/user_settings/rename_account_validator').renameAccountValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user_settings/rename_account_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user_settings/rename_account_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user_settings/rename_account_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'user.settings.landing_page': {
@@ -1181,6 +1279,7 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/user_settings/update_landing_page_validator').updateLandingPageValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user_settings/update_landing_page_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user_settings/update_landing_page_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user_settings/update_landing_page_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'user.settings.delete': {
@@ -1193,6 +1292,31 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user_settings/delete_user_account_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user_settings/delete_user_account_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/user_settings/delete_user_account_controller').default['execute']>>>
     }
   }
+}
+
+export namespace Route {
+  export type Request<Name extends keyof typeof routes> = RouteWithRegistry.Request<typeof routes, Name>
+  export type Response<Name extends keyof typeof routes> = RouteWithRegistry.Response<typeof routes, Name>
+  export type Params<Name extends keyof typeof routes> = RouteWithRegistry.Params<typeof routes, Name>
+  export type Body<Name extends keyof typeof routes> = RouteWithRegistry.Body<typeof routes, Name>
+  export type Query<Name extends keyof typeof routes> = RouteWithRegistry.Query<typeof routes, Name>
+  export type Error<Name extends keyof typeof routes> = RouteWithRegistry.Error<typeof routes, Name>
+}
+
+export namespace Path {
+  export type Request<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Request<typeof routes, M, P>
+  export type Response<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Response<typeof routes, M, P>
+  export type Params<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Params<typeof routes, M, P>
+  export type Body<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Body<typeof routes, M, P>
+  export type Query<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Query<typeof routes, M, P>
+  export type Error<M extends Method, P extends PatternsByMethod<typeof routes, M>> =
+    PathWithRegistry.Error<typeof routes, M, P>
 }
