@@ -349,6 +349,20 @@ test.group('User settings import: field rules', (group) => {
 		});
 	}
 
+	test('should import a link whose URL points to localhost', async ({
+		assert,
+		client,
+	}) => {
+		const user = await createUser({ emailPrefix: 'import-localhost' });
+
+		await postImport(client, user, exportWithLinkUrl('http://localhost:3000'));
+
+		const importedLink = await Link.query()
+			.where('authorId', user.id)
+			.firstOrFail();
+		assert.equal(importedLink.url, 'http://localhost:3000');
+	});
+
 	test('should normalize a bare domain to an https URL', async ({
 		assert,
 		client,

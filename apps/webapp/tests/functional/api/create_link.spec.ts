@@ -78,6 +78,57 @@ test.group('API create link: URL normalization', (group) => {
 		assert.equal(link.url, 'https://www.example.com/path');
 	});
 
+	for (const localUrl of ['http://localhost:3000/', 'http://nas:8080/']) {
+		test(`should accept ${localUrl}, whose host has no top-level domain`, async ({
+			client,
+			assert,
+		}) => {
+			const user = await createUser({ emailPrefix: 'url-local-host' });
+
+			const response = await client
+				.post('/api/v1/links')
+				.json({ name: 'Local service', url: localUrl, favorite: false })
+				.withGuard('api')
+				.loginAs(user);
+
+			response.assertStatus(200);
+			const link = await Link.query()
+				.where('author_id', user.id)
+				.andWhere('name', 'Local service')
+				.firstOrFail();
+			assert.equal(new URL(link.url).href, localUrl);
+		});
+	}
+
+	test('should rename a link whose URL points to localhost', async ({
+		client,
+		assert,
+	}) => {
+		const user = await createUser({ emailPrefix: 'url-local-rename' });
+		const link = await Link.create({
+			name: 'Before',
+			description: null,
+			url: 'http://localhost:3000',
+			favorite: false,
+			authorId: user.id,
+		});
+
+		const response = await client
+			.put(`/api/v1/links/${link.id}`)
+			.json({
+				name: 'After',
+				url: link.url,
+				favorite: false,
+				collectionIds: [],
+			})
+			.withGuard('api')
+			.loginAs(user);
+
+		response.assertStatus(200);
+		await link.refresh();
+		assert.equal(link.name, 'After');
+	});
+
 	test('should reject a javascript: URL', async ({ client }) => {
 		const user = await createUser({ emailPrefix: 'url-scheme' });
 

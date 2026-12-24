@@ -8,6 +8,7 @@ export const linkUrlSchema = vine
 	.url({
 		protocols: ['http', 'https'],
 		require_protocol: true,
+		require_tld: false,
 		validate_length: false,
 	})
 	.maxLength(MAXIMUM_URL_LENGTH)
