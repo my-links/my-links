@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.7.1](https://github.com/my-links/my-links/compare/webapp-v5.7.0...webapp-v5.7.1) (2026-12-24)
+
+### Bug Fixes
+
+* **webapp:** accept link URLs whose host has no top-level domain ([337cb07](https://github.com/my-links/my-links/commit/337cb0775962f91dd6d442df83417e601b9b54de))
+
 ## [5.7.0](https://github.com/my-links/my-links/compare/webapp-v5.6.1...webapp-v5.7.0) (2026-12-21)
 
 ### Features
